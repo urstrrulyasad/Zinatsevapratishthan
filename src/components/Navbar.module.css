@@ -1,0 +1,134 @@
+.navbar {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow-sm);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+    transition: all var(--transition-fast);
+}
+
+.navContainer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 5rem;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.iconContainer {
+    background: linear-gradient(135deg, var(--color-accent), #059669);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+    transform: rotate(-5deg);
+    transition: transform var(--transition-fast);
+}
+
+.brand:hover .iconContainer {
+    transform: rotate(0deg) scale(1.05);
+}
+
+.brand h1 {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+.navMenu {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+}
+
+.navMenu a {
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    position: relative;
+    transition: color var(--transition-fast);
+    padding: 0.5rem 0;
+}
+
+.navMenu a:hover {
+    color: var(--color-primary);
+}
+
+.navMenu a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--color-accent);
+    border-radius: 3px;
+    transition: width var(--transition-fast);
+}
+
+.navMenu a:hover::after {
+    width: 100%;
+}
+
+.activeLink {
+    color: var(--color-primary) !important;
+}
+
+.activeLink::after {
+    width: 100% !important;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* Language Dropdown */
+.langSelect {
+    padding: 0.4rem 0.6rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    background: #f8fafc;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.15s;
+}
+
+.langSelect:hover,
+.langSelect:focus {
+    border-color: var(--color-accent);
+}
+
+.donateBtn {
+    font-size: 0.95rem;
+    padding: 0.6rem 1.5rem;
+}
+
+@media (max-width: 1024px) {
+    .navMenu {
+        display: none;
+        /* Mobile menu needed later */
+    }
+}

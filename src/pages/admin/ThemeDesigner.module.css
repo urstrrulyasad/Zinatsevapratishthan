@@ -1,0 +1,181 @@
+.themeDesigner {
+    padding: 1.5rem;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+}
+
+.header h2 {
+    font-size: 1.4rem;
+    margin-bottom: 0.25rem;
+}
+
+.subtitle {
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.headerActions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.resetBtn {
+    padding: 0.6rem 1.25rem;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.resetBtn:hover {
+    background: #e2e8f0;
+}
+
+.saveBtn {
+    padding: 0.6rem 1.5rem;
+    background: var(--color-accent);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.saveBtn:hover {
+    background: #059669;
+}
+
+.saveBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Panels */
+.panels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.panel {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.panel:last-child {
+    grid-column: 1 / -1;
+}
+
+.panelTitle {
+    font-size: 1rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* Color Grid */
+.colorGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+}
+
+.colorField label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 0.4rem;
+}
+
+.colorInputRow {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.colorPicker {
+    width: 40px;
+    height: 36px;
+    border: 2px solid #e2e8f0;
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 2px;
+}
+
+.colorHex {
+    flex: 1;
+    padding: 0.5rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-family: monospace;
+}
+
+/* Font Section */
+.fontGroup {
+    margin-bottom: 1.5rem;
+}
+
+.fontGroup label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 0.4rem;
+}
+
+.fontSelect {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    margin-bottom: 0.75rem;
+}
+
+.fontPreview {
+    padding: 0.75rem;
+    background: #f8fafc;
+    border-radius: 6px;
+    border: 1px dashed #cbd5e1;
+    color: #334155;
+}
+
+/* Live Preview */
+.previewCard {
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.previewHeader {
+    padding: 1rem 1.25rem;
+}
+
+.previewBody {
+    padding: 1.5rem;
+}
+
+.previewBody h4 {
+    margin-bottom: 0.5rem;
+}
+
+.previewBody p {
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+}

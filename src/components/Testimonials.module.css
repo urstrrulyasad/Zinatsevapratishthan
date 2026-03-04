@@ -1,0 +1,217 @@
+.testimonialsSection {
+    background: linear-gradient(to bottom, var(--color-surface), var(--color-background));
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background blob decoration */
+.testimonialsSection::before {
+    content: '';
+    position: absolute;
+    top: -10%;
+    left: -5%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.05) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: 0;
+}
+
+.categoryLabel {
+    color: var(--color-accent);
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.mainTitle {
+    font-size: 2.5rem;
+    color: var(--color-primary);
+    margin-bottom: 0.75rem;
+}
+
+.decorativeLine {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-accent), transparent);
+    margin: 0 auto;
+    border-radius: 3px;
+}
+
+.sliderContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+}
+
+.navButton {
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    color: var(--color-primary);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    box-shadow: var(--shadow-sm);
+    flex-shrink: 0;
+}
+
+.navButton:hover {
+    background-color: var(--color-accent);
+    color: white;
+    border-color: var(--color-accent);
+    transform: scale(1.1);
+    box-shadow: var(--shadow-md);
+}
+
+.sliderTrack {
+    overflow: hidden;
+    width: 100%;
+    padding: 1rem 0;
+}
+
+.slideWrapper {
+    display: flex;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.slide {
+    min-width: 100%;
+    flex: 0 0 100%;
+    padding: 0 1rem;
+}
+
+.testimonialCard {
+    background-color: var(--color-background);
+    border-radius: var(--radius-lg);
+    padding: 3rem;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(226, 232, 240, 0.5);
+    position: relative;
+}
+
+.quoteIconWrapper {
+    position: absolute;
+    top: -20px;
+    left: 3rem;
+    background: linear-gradient(135deg, var(--color-accent), #059669);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-md);
+}
+
+.quoteIcon {
+    color: white;
+    transform: rotate(180deg);
+}
+
+.text {
+    font-size: 1.25rem;
+    color: var(--color-text-main);
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    font-style: italic;
+    margin-top: 1rem;
+    font-weight: 300;
+}
+
+.profileArea {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    border-top: 1px solid var(--color-border);
+    padding-top: 1.5rem;
+}
+
+.avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+    box-shadow: var(--shadow-md);
+}
+
+.name {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    color: var(--color-primary);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.role {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+
+.stars {
+    display: flex;
+    gap: 0.2rem;
+    font-size: 1rem;
+}
+
+.starFilled {
+    color: #f59e0b;
+}
+
+.starEmpty {
+    color: #e2e8f0;
+}
+
+@media (max-width: 768px) {
+    .testimonialCard {
+        padding: 2.5rem 1.5rem;
+    }
+
+    .quoteIconWrapper {
+        left: 1.5rem;
+    }
+
+    .text {
+        font-size: 1.1rem;
+    }
+
+    .sliderContainer {
+        position: relative;
+    }
+
+    .navButton {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 20;
+    }
+
+    .navButton:first-child {
+        left: -10px;
+    }
+
+    .navButton:last-child {
+        right: -10px;
+    }
+
+    .navButton:hover {
+        transform: translateY(-50%) scale(1.1);
+    }
+}

@@ -1,0 +1,217 @@
+.servicePage {
+    background-color: var(--color-background);
+    min-height: calc(100vh - 80px);
+    /* Adjust for navbar */
+    padding-bottom: 5rem;
+}
+
+.heroWrapper {
+    height: 40vh;
+    min-height: 350px;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+}
+
+.heroImage {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.imageOverlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.4) 100%);
+    z-index: 10;
+}
+
+.heroContent {
+    position: relative;
+    z-index: 20;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1.5rem 3rem 1.5rem;
+}
+
+.backLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #cbd5e1;
+    font-weight: 500;
+    margin-bottom: 2rem;
+    transition: color var(--transition-fast);
+}
+
+.backLink:hover {
+    color: var(--color-accent);
+}
+
+.titleGroup {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.iconBox {
+    background-color: var(--color-accent);
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-md);
+}
+
+.title {
+    color: white;
+    font-size: 3rem;
+    margin: 0;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.contentWrapper {
+    margin-top: 4rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 4rem;
+}
+
+.subtitle {
+    font-size: 1.8rem;
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+}
+
+.decorativeLine {
+    width: 60px;
+    height: 4px;
+    background-color: var(--color-accent);
+    border-radius: 2px;
+    margin-bottom: 2rem;
+}
+
+.description {
+    font-size: 1.15rem;
+    color: var(--color-text-main);
+    line-height: 1.8;
+    margin-bottom: 3rem;
+}
+
+.benefitsTitle {
+    font-size: 1.4rem;
+    color: var(--color-primary);
+    margin-bottom: 1.5rem;
+}
+
+.benefitsList {
+    list-style: none;
+    padding: 0;
+}
+
+.benefitsList li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    font-size: 1.05rem;
+    color: var(--color-text-main);
+}
+
+.checkIcon {
+    color: var(--color-accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* Sidebar Styling */
+.pricingCard {
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--color-border);
+    position: sticky;
+    top: 6rem;
+}
+
+.pricingCard h3 {
+    font-size: 1.25rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+}
+
+.priceContainer {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.originalPrice {
+    font-size: 1.25rem;
+    color: var(--color-text-muted);
+    text-decoration: line-through;
+}
+
+.currentPrice {
+    font-size: 3rem;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.pricingNote {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    font-style: italic;
+    margin-bottom: 2.5rem;
+}
+
+.donateBtn {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.contactPrompt {
+    font-size: 0.95rem;
+    color: var(--color-text-main);
+    text-align: center;
+}
+
+.contactPrompt a {
+    color: var(--color-accent);
+    font-weight: 600;
+}
+
+.contactPrompt a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .title {
+        font-size: 2.2rem;
+    }
+
+    .pricingCard {
+        position: static;
+    }
+}

@@ -1,0 +1,155 @@
+.footer {
+    background-color: var(--color-secondary);
+    color: #e2e8f0;
+    padding-top: 5rem;
+    font-family: var(--font-sans);
+}
+
+.footerTop {
+    padding-bottom: 4rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 4rem;
+}
+
+.brandCol .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: white;
+    margin-bottom: 1.5rem;
+}
+
+.iconContainer {
+    background: linear-gradient(135deg, var(--color-accent), #059669);
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-5deg);
+}
+
+.brandCol h2 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+    margin: 0;
+}
+
+.missionText {
+    color: #94a3b8;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+    max-width: 400px;
+}
+
+.socialLinks {
+    display: flex;
+    gap: 1rem;
+}
+
+.socialLinks a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #cbd5e1;
+    transition: all var(--transition-fast);
+}
+
+.socialLinks a:hover {
+    background-color: var(--color-accent);
+    color: white;
+    transform: translateY(-3px);
+}
+
+.linkCol h3 {
+    font-family: var(--font-heading);
+    color: white;
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    padding-bottom: 0.75rem;
+}
+
+.linkCol h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 30px;
+    height: 2px;
+    background-color: var(--color-accent);
+}
+
+.linkCol ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.linkCol li {
+    margin-bottom: 0.8rem;
+}
+
+.linkCol a {
+    color: #94a3b8;
+    transition: color var(--transition-fast);
+    font-size: 0.95rem;
+}
+
+.linkCol a:hover {
+    color: var(--color-accent);
+}
+
+.footerBottom {
+    background-color: #0B1120;
+    /* Even darker blue for the very bottom */
+    padding: 1.5rem 0;
+}
+
+.bottomContent {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+.legalLinks {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.legalLinks a {
+    transition: color var(--transition-fast);
+}
+
+.legalLinks a:hover {
+    color: var(--color-accent);
+}
+
+@media (max-width: 900px) {
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .bottomContent {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+}
