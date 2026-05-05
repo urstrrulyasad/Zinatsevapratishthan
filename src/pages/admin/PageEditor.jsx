@@ -291,12 +291,18 @@ const PageEditor = () => {
             type,
             data: JSON.parse(JSON.stringify(DEFAULT_BLOCK_DATA[type] || {}))
         };
-        // Insert at the top so it's instantly visible without scrolling
-        setBlocks(prev => [newBlock, ...prev]);
+        // Insert at the bottom
+        setBlocks(prev => [...prev, newBlock]);
 
-        // Scroll to top to ensure they see it
-        const canvas = document.querySelector('.canvas');
-        if (canvas) canvas.scrollTo({ top: 0, behavior: 'smooth' });
+        // Scroll to bottom to ensure they see it after DOM updates
+        setTimeout(() => {
+            const canvas = document.querySelector(':global(.canvas), [class*="canvas"]');
+            if (canvas) {
+                canvas.scrollTo({ top: canvas.scrollHeight, behavior: 'smooth' });
+            } else {
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            }
+        }, 100);
     };
 
     const handlePublish = async () => {
@@ -374,6 +380,9 @@ const PageEditor = () => {
                         </button>
                         <button onClick={handleUndo} disabled={history.length === 0} className={styles.topBtn}>
                             <Undo2 size={16} /> Undo
+                        </button>
+                        <button onClick={() => { if (window.confirm('Delete all current blocks and load the default template?')) { pushHistory(); setBlocks(getDefaultBlocks()); } }} className={styles.topBtn}>
+                            <Copy size={16} /> Load Defaults
                         </button>
                         <button onClick={() => setShowPreview(!showPreview)} className={styles.topBtn}>
                             <Eye size={16} /> {showPreview ? 'Edit' : 'Preview'}
