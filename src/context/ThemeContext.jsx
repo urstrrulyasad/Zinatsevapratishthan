@@ -1,6 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react';
-import { db } from '../firebase';
-import { doc, getDoc, onSnapshot } from 'firebase/firestore';
+import { db } from '../supabase';
 
 const ThemeContext = createContext();
 
@@ -54,9 +53,9 @@ export const ThemeProvider = ({ children }) => {
         // Try to fetch theme; if permissions fail, use defaults silently
         const loadTheme = async () => {
             try {
-                const snap = await getDoc(doc(db, 'settings', 'theme'));
-                if (snap.exists()) {
-                    const merged = { ...DEFAULT_THEME, ...snap.data() };
+                const { data } = await db.from('settings').select('data').eq('id', 'theme').single();
+                if (data && data.data) {
+                    const merged = { ...DEFAULT_THEME, ...data.data };
                     setTheme(merged);
                     applyTheme(merged);
                 }

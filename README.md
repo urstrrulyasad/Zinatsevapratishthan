@@ -49,12 +49,11 @@ A modern, fully customizable website for **Zinat Janseva Pratisthan**, a registe
 
 ## Tech Stack
 
-| Layer | Technology |
-|---|---|
 | **Frontend** | React 19, Vite 7 |
 | **Styling** | CSS Modules, CSS Custom Properties |
 | **Routing** | React Router DOM v7 |
-| **Backend** | Firebase (Firestore, Auth, Storage, Hosting) |
+| **Backend** | Supabase (PostgreSQL, Auth, Storage) |
+| **Hosting** | Vercel |
 | **Drag & Drop** | @dnd-kit/core, @dnd-kit/sortable |
 | **Icons** | Lucide React |
 | **Translation** | Google Translate Widget + custom i18n context |
@@ -69,9 +68,7 @@ Zinatsevapratishthan/
 ├── index.html                          # Entry HTML (Google Translate widget, fonts)
 ├── package.json                        # Dependencies and scripts
 ├── vite.config.js                      # Vite configuration
-├── firebase.json                       # Firebase Hosting + Firestore config
-├── firestore.rules                     # Firestore security rules
-├── cors.json                           # Firebase Storage CORS config
+├── supabase_schema.sql                 # Supabase PostgreSQL schema
 ├── eslint.config.js                    # ESLint configuration
 │
 ├── public/
@@ -81,7 +78,7 @@ Zinatsevapratishthan/
     ├── main.jsx                        # React entry point
     ├── App.jsx                         # Root component (routing, providers)
     ├── index.css                       # Global styles and CSS variables
-    ├── firebase.js                     # Firebase initialization (app, auth, db, storage)
+    ├── supabase.js                     # Supabase initialization (auth, db, storage)
     │
     ├── context/
     │   ├── LanguageContext.jsx          # i18n state, translation function t()
@@ -395,6 +392,25 @@ service cloud.firestore {
 
 - **Public users** can read pages and settings (needed for the live site)
 - **Only authenticated admins** can write/update data
+
+---
+
+### Storage Security Rules (`storage.rules`)
+
+```
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+  }
+}
+```
+
+- **Public read access** for everyone (images are visible on the site).
+- **Authenticated write access** for admins (only logged-in users can upload).
 
 ---
 

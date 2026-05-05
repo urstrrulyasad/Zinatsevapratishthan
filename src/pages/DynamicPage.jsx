@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
-import { doc, getDoc } from 'firebase/firestore';
-import { db } from '../firebase';
+import { db } from '../supabase';
 
 import HeroBlock from '../components/blocks/HeroBlock';
 import TextBlock from '../components/blocks/TextBlock';
@@ -35,9 +34,9 @@ const DynamicPage = () => {
     useEffect(() => {
         const loadPage = async () => {
             try {
-                const snap = await getDoc(doc(db, 'pages', 'home'));
-                if (snap.exists() && snap.data().blocks) {
-                    setBlocks(snap.data().blocks);
+                const { data } = await db.from('pages').select('blocks').eq('id', 'home').single();
+                if (data && data.blocks) {
+                    setBlocks(data.blocks);
                 }
             } catch (err) {
                 console.error('Failed to load dynamic page:', err);

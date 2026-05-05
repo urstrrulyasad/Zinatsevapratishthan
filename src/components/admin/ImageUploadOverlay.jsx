@@ -1,6 +1,5 @@
 import { useState, useRef } from 'react';
-import { ref, uploadBytesResumable, getDownloadURL } from 'firebase/storage';
-import { storage } from '../../firebase';
+import { storage } from '../../supabase';
 import { UploadCloud, Link as LinkIcon, X } from 'lucide-react';
 import styles from './ImageUploadOverlay.module.css';
 
@@ -34,28 +33,32 @@ const ImageUploadOverlay = ({ currentUrl, onUpload, onCancel }) => {
         setMode('uploading');
 
         // Create a unique filename
-        const filename = `cms_images/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9.]/g, '_')}`;
-        const storageRef = ref(storage, filename);
+        const filename = `cms_images/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9.-]/g, '_')}`;
 
-        const uploadTask = uploadBytesResumable(storageRef, file);
+        try {
+            // Supabase doesn't have a simple resumable progress API on the JS client without large custom implementations, 
+            // so we simulate a quick progress or just show standard loading.
+            setProgress(50);
 
-        uploadTask.on('state_changed',
-            (snapshot) => {
-                const prog = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
-                setProgress(Math.round(prog));
-            },
-            (error) => {
-                console.error("Upload failed", error);
-                alert('Upload failed: ' + error.message);
-                setUploading(false);
-                setMode('choose');
-            },
-            async () => {
-                const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
-                setUploading(false);
-                onUpload(downloadURL);
-            }
-        );
+            const { data, error } = await storage.from('images').upload(filename, file, {
+                cacheControl: '3600',
+                upsert: false
+            });
+
+            if (error) throw error;
+
+            setProgress(100);
+
+            const { data: { publicUrl } } = storage.from('images').getPublicUrl(filename);
+
+            setUploading(false);
+            onUpload(publicUrl);
+        } catch (error) {
+            console.error("Upload failed", error);
+            alert('Upload failed: ' + error.message);
+            setUploading(false);
+            setMode('choose');
+        }
     };
 
     return (

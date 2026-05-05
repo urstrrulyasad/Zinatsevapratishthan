@@ -1,7 +1,4 @@
-import { useState, useEffect } from 'react';
 import { Quote, ChevronLeft, ChevronRight } from 'lucide-react';
-import { collection, getDocs } from 'firebase/firestore';
-import { db } from '../firebase';
 import styles from './Testimonials.module.css';
 
 const fallbackTestimonials = [
@@ -29,26 +26,8 @@ const fallbackTestimonials = [
 ];
 
 const Testimonials = () => {
-    const [testimonials, setTestimonials] = useState([]);
+    const testimonials = fallbackTestimonials;
     const [currentIndex, setCurrentIndex] = useState(0);
-
-    useEffect(() => {
-        const fetchTestimonials = async () => {
-            try {
-                const snapshot = await getDocs(collection(db, 'site_content/testimonials/items'));
-                if (!snapshot.empty) {
-                    setTestimonials(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
-                } else {
-                    setTestimonials(fallbackTestimonials);
-                }
-            } catch (error) {
-                console.error("Failed to fetch testimonials", error);
-                setTestimonials(fallbackTestimonials);
-            }
-        };
-
-        fetchTestimonials();
-    }, []);
 
     const nextSlide = () => {
         setCurrentIndex((prevIndex) =>

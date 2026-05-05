@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
-import { db } from '../../firebase';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { db, storage } from '../../supabase';
 import { useLanguage } from '../../context/LanguageContext';
 import ImageUploadOverlay from '../../components/admin/ImageUploadOverlay';
 import styles from './DonateConfig.module.css';
@@ -28,9 +27,9 @@ const DonateConfig = () => {
     useEffect(() => {
         const load = async () => {
             try {
-                const snap = await getDoc(doc(db, 'settings', 'global'));
-                if (snap.exists() && snap.data().donationPage) {
-                    setConfig(prev => ({ ...prev, ...snap.data().donationPage }));
+                const { data } = await db.from('settings').select('data').eq('id', 'global').single();
+                if (data && data.data && data.data.donationPage) {
+                    setConfig(prev => ({ ...prev, ...data.data.donationPage }));
                 }
             } catch (err) {
                 console.error('Failed to load donation config', err);
@@ -48,11 +47,40 @@ const DonateConfig = () => {
     const handleSave = async () => {
         setSaving(true);
         try {
-            await setDoc(doc(db, 'settings', 'global'), { donationPage: config }, { merge: true });
+            // Check for QR image change to cleanup Storage
+            const { data: latest } = await db.from('settings').select('data').eq('id', 'global').single();
+            const currentData = latest?.data || {};
+
+            if (latest) {
+                const oldUrl = currentData.donationPage?.qrImageUrl;
+                const newUrl = config.qrImageUrl;
+
+                // If URL changed and old one was a Supabase URL, delete it
+                if (oldUrl && oldUrl !== newUrl && oldUrl.includes('supabase.co')) {
+                    try {
+                        const filePath = oldUrl.split('/images/')[1];
+                        if (filePath) {
+                            await storage.from('images').remove([filePath]);
+                            console.log('Cleanup: Deleted old QR image', filePath);
+                        }
+                    } catch (e) {
+                        console.warn('Cleanup failed for QR URL:', oldUrl, e);
+                    }
+                }
+            }
+
+            const mergedData = { ...currentData, donationPage: config };
+            const { error } = await db.from('settings').upsert({
+                id: 'global',
+                data: mergedData,
+                updated_at: new Date().toISOString()
+            });
+
+            if (error) throw error;
             alert('Donation page settings saved successfully!');
         } catch (err) {
             console.error('Failed to save donation config', err);
-            alert('Failed to save. Check permissions.');
+            alert('Failed to save. ' + (err.message || 'Check permissions.'));
         } finally {
             setSaving(false);
         }

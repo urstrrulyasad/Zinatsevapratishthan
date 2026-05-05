@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { signInWithEmailAndPassword } from 'firebase/auth';
-import { auth } from '../../firebase';
+import { auth } from '../../supabase';
 import { ShieldAlert, LogIn, Heart } from 'lucide-react';
 import styles from './Login.module.css';
 
@@ -18,8 +17,9 @@ const Login = () => {
         setLoading(true);
 
         try {
-            await signInWithEmailAndPassword(auth, email, password);
-            navigate('/admin/dashboard');
+            const { error: signInError } = await auth.signInWithPassword({ email, password });
+            if (signInError) throw signInError;
+            navigate('/admin/editor'); // Dashboard is hidden now
         } catch (err) {
             console.error("Login failed:", err);
             setError('Invalid email or password. You must be an authorized admin to access this portal.');

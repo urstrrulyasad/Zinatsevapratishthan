@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { db } from '../../firebase';
-import { doc, setDoc } from 'firebase/firestore';
+import { db } from '../../supabase';
 import { useTheme } from '../../context/ThemeContext';
 import { useLanguage } from '../../context/LanguageContext';
 import styles from './ThemeDesigner.module.css';
@@ -44,7 +43,12 @@ const ThemeDesigner = () => {
     const handleSave = async () => {
         setSaving(true);
         try {
-            await setDoc(doc(db, 'settings', 'theme'), draft, { merge: true });
+            const { error } = await db.from('settings').upsert({
+                id: 'theme',
+                data: draft,
+                updated_at: new Date().toISOString()
+            });
+            if (error) throw error;
             setTheme(draft);
             alert(t('theme.saved'));
         } catch (err) {

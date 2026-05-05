@@ -2,8 +2,7 @@ import { useState, useEffect } from 'react';
 import styles from './Footer.module.css';
 import { Facebook, Twitter, Instagram, Linkedin, Heart } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { db } from '../firebase';
-import { doc, getDoc } from 'firebase/firestore';
+import { db } from '../supabase';
 
 const Footer = () => {
     const { t } = useLanguage();
@@ -13,9 +12,9 @@ const Footer = () => {
     useEffect(() => {
         const load = async () => {
             try {
-                const snap = await getDoc(doc(db, 'settings', 'global'));
-                if (snap.exists()) {
-                    const data = snap.data();
+                const { data: res } = await db.from('settings').select('data').eq('id', 'global').single();
+                if (res && res.data) {
+                    const data = res.data;
                     if (data.footer) setFooterData(data.footer);
                     if (data.navLabels) setNavLabels(data.navLabels);
                 }

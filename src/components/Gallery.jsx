@@ -1,7 +1,4 @@
-import { useState, useEffect } from 'react';
 import { Maximize2 } from 'lucide-react';
-import { collection, getDocs } from 'firebase/firestore';
-import { db } from '../firebase';
 import styles from './Gallery.module.css';
 
 const fallbackGallery = [
@@ -14,25 +11,7 @@ const fallbackGallery = [
 ];
 
 const Gallery = () => {
-    const [images, setImages] = useState([]);
-
-    useEffect(() => {
-        const fetchGallery = async () => {
-            try {
-                const snapshot = await getDocs(collection(db, 'site_content/gallery/items'));
-                if (!snapshot.empty) {
-                    setImages(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
-                } else {
-                    setImages(fallbackGallery);
-                }
-            } catch (error) {
-                console.error("Failed to fetch gallery images", error);
-                setImages(fallbackGallery);
-            }
-        };
-
-        fetchGallery();
-    }, []);
+    const images = fallbackGallery;
 
     return (
         <section id="gallery" className={`section-padding ${styles.gallerySection}`}>

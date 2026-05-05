@@ -47,7 +47,7 @@ function App() {
               <Route path="theme" element={<ThemeDesigner />} />
               <Route path="donate-config" element={<DonateConfig />} />
               {/* Default redirect for /admin */}
-              <Route index element={<Dashboard />} />
+              <Route index element={<PageEditor />} />
             </Route>
           </Routes>
         </Router>

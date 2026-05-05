@@ -2,9 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { DndContext, closestCenter, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { SortableContext, verticalListSortingStrategy, arrayMove, useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
-import { db, storage } from '../../firebase';
-import { ref, listAll, deleteObject, getDownloadURL } from 'firebase/storage';
+import { db, storage } from '../../supabase';
 import { GripVertical, Trash2, Copy, Save, Eye, Undo2, Plus, Settings } from 'lucide-react';
 
 // Block Components
@@ -93,6 +91,43 @@ const SortableBlock = ({ block, onUpdate, onDelete, onDuplicate }) => {
     );
 };
 
+// Helper to deeply sanitize data for Firestore (remove undefined)
+const sanitizeData = (obj) => {
+    if (Array.isArray(obj)) return obj.map(sanitizeData);
+    if (obj !== null && typeof obj === 'object') {
+        const result = {};
+        Object.keys(obj).forEach(key => {
+            if (obj[key] !== undefined) {
+                result[key] = sanitizeData(obj[key]);
+            }
+        });
+        return result;
+    }
+    return obj;
+};
+
+// Helper to extract all image URLs from blocks
+const extractImages = (blocks) => {
+    const urls = new Set();
+    blocks.forEach(block => {
+        const d = block.data || {};
+        // Hero
+        if (d.bgImage) urls.add(d.bgImage);
+        if (d.carouselImages) d.carouselImages.forEach(u => urls.add(u));
+        // Image block
+        if (d.url) urls.add(d.url);
+        // Image Carousel block
+        if (d.images) d.images.forEach(img => urls.add(img.url));
+        // Services
+        if (d.items) d.items.forEach(it => { if (it.image) urls.add(it.image); });
+        // Custom block
+        if (d.image) urls.add(d.image);
+        // Testimonials/Team
+        if (d.items) d.items.forEach(it => { if (it.image) urls.add(it.image); });
+    });
+    return urls;
+};
+
 const PageEditor = () => {
     const [blocks, setBlocks] = useState([]);
     const [history, setHistory] = useState([]);
@@ -104,22 +139,32 @@ const PageEditor = () => {
 
     const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 8 } }));
 
-    // Load page & settings data from Firestore
+    // Load page & settings data from Supabase
     useEffect(() => {
         const loadData = async () => {
             try {
                 // Load Page Blocks
-                const snap = await getDoc(doc(db, 'pages', 'home'));
-                if (snap.exists() && snap.data().blocks) {
-                    setBlocks(snap.data().blocks);
+                const { data: pageData, error: pageError } = await db
+                    .from('pages')
+                    .select('blocks')
+                    .eq('id', 'home')
+                    .single();
+
+                if (pageData && pageData.blocks) {
+                    setBlocks(pageData.blocks);
                 } else {
                     setBlocks(getDefaultBlocks());
                 }
 
                 // Load Global Settings
-                const settingsSnap = await getDoc(doc(db, 'settings', 'global'));
-                if (settingsSnap.exists()) {
-                    setGlobalSettings(settingsSnap.data());
+                const { data: settingsData } = await db
+                    .from('settings')
+                    .select('data')
+                    .eq('id', 'global')
+                    .single();
+
+                if (settingsData && settingsData.data) {
+                    setGlobalSettings(settingsData.data);
                 }
             } catch (err) {
                 console.error('Failed to load data:', err);
@@ -257,11 +302,44 @@ const PageEditor = () => {
     const handlePublish = async () => {
         setSaving(true);
         try {
-            await setDoc(doc(db, 'pages', 'home'), { blocks, updatedAt: new Date().toISOString() });
+            // 1. Fetch current version to compare images for cleanup
+            const { data: snap } = await db.from('pages').select('blocks').eq('id', 'home').single();
+            if (snap) {
+                const oldBlocks = snap.blocks || [];
+                const oldUrls = extractImages(oldBlocks);
+                const newUrls = extractImages(blocks);
+
+                // Identify orphaned images (in old but not in new)
+                const orphans = [...oldUrls].filter(url => !newUrls.has(url) && url.includes('supabase.co'));
+
+                // Delete orphans from Storage
+                for (const url of orphans) {
+                    try {
+                        const filePath = url.split('/images/')[1];
+                        if (filePath) {
+                            await storage.from('images').remove([filePath]);
+                            console.log('Cleanup: Deleted orphaned image', filePath);
+                        }
+                    } catch (e) {
+                        console.warn('Cleanup failed for URL:', url, e);
+                    }
+                }
+            }
+
+            // 2. Sanitize and Save
+            const cleanBlocks = sanitizeData(blocks);
+            const { error } = await db.from('pages').upsert({
+                id: 'home',
+                blocks: cleanBlocks,
+                updated_at: new Date().toISOString()
+            });
+
+            if (error) throw error;
+
             alert('✅ Published successfully! Your live website has been updated.');
         } catch (err) {
             console.error('Publish error:', err);
-            alert('❌ Failed to publish. Please try again.');
+            alert('❌ Failed to publish. ' + (err.message || 'Please try again.'));
         } finally {
             setSaving(false);
         }

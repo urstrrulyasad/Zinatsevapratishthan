@@ -1,8 +1,5 @@
-import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Activity, Stethoscope, Users, HeartPulse, Cross, Navigation } from 'lucide-react';
-import { collection, getDocs } from 'firebase/firestore';
-import { db } from '../firebase';
 import styles from './Services.module.css';
 
 // Fallback static data
@@ -41,28 +38,7 @@ const iconMap = {
 };
 
 const Services = () => {
-    const [services, setServices] = useState([]);
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
-        const fetchServices = async () => {
-            try {
-                const snapshot = await getDocs(collection(db, 'site_content/services/items'));
-                if (!snapshot.empty) {
-                    setServices(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
-                } else {
-                    setServices(fallbackServices);
-                }
-            } catch (error) {
-                console.error("Failed to fetch services layout", error);
-                setServices(fallbackServices);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchServices();
-    }, []);
+    const services = fallbackServices;
 
     return (
         <section id="services" className={`section-padding ${styles.servicesSection}`}>

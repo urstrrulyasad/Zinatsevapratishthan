@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
-import { doc, getDoc } from 'firebase/firestore';
-import { db } from '../firebase';
+import { db } from '../supabase';
 
 // Static fallback components
 import Hero from '../components/Hero';
@@ -19,8 +18,8 @@ const Home = () => {
     useEffect(() => {
         const check = async () => {
             try {
-                const snap = await getDoc(doc(db, 'pages', 'home'));
-                setHasBlocks(snap.exists() && snap.data().blocks && snap.data().blocks.length > 0);
+                const { data } = await db.from('pages').select('blocks').eq('id', 'home').single();
+                setHasBlocks(data && data.blocks && data.blocks.length > 0);
             } catch {
                 setHasBlocks(false);
             }

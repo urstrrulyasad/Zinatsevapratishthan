@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Outlet, Navigate, useNavigate } from 'react-router-dom';
-import { onAuthStateChanged, signOut } from 'firebase/auth';
-import { auth } from '../../firebase';
+import { auth } from '../../supabase';
 import { LogOut, ShieldCheck, Heart } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import styles from './AdminLayout.module.css';
@@ -13,17 +12,24 @@ const AdminLayout = () => {
     const { lang, setLang, t, SUPPORTED_LANGS, LANGUAGES } = useLanguage();
 
     useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-            setUser(currentUser);
+        // Get initial session
+        auth.getSession().then(({ data: { session } }) => {
+            setUser(session?.user || null);
             setLoading(false);
         });
 
-        return () => unsubscribe();
+        // Listen for auth changes
+        const { data: { subscription } } = auth.onAuthStateChange((_event, session) => {
+            setUser(session?.user || null);
+            setLoading(false);
+        });
+
+        return () => subscription.unsubscribe();
     }, []);
 
     const handleLogout = async () => {
         try {
-            await signOut(auth);
+            await auth.signOut();
             navigate('/admin/login');
         } catch (error) {
             console.error("Logout error", error);
@@ -61,9 +67,6 @@ const AdminLayout = () => {
                 </div>
 
                 <nav className={styles.navMenu}>
-                    <div className={styles.activeMenu} onClick={() => navigate('/admin/dashboard')} style={{ cursor: 'pointer' }}>
-                        {t('admin.dashboard')}
-                    </div>
                     <div className={styles.activeMenu} onClick={() => navigate('/admin/editor')} style={{ cursor: 'pointer' }}>
                         {t('admin.editor')}
                     </div>

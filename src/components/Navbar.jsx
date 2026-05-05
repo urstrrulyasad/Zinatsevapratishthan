@@ -1,8 +1,7 @@
 import { Heart } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-import { db } from '../firebase';
-import { doc, getDoc } from 'firebase/firestore';
+import { db } from '../supabase';
 import { useLanguage } from '../context/LanguageContext';
 import styles from './Navbar.module.css';
 
@@ -16,9 +15,9 @@ const Navbar = () => {
     useEffect(() => {
         const fetchSettings = async () => {
             try {
-                const snap = await getDoc(doc(db, 'settings', 'global'));
-                if (snap.exists()) {
-                    const data = snap.data();
+                const { data: res } = await db.from('settings').select('data').eq('id', 'global').single();
+                if (res && res.data) {
+                    const data = res.data;
                     if (data.donate) setDonateConfig(data.donate);
                     if (data.navLabels) setNavLabels(data.navLabels);
                 }

@@ -1,7 +1,6 @@
 import { Heart, Landmark, Smartphone, Copy, CheckCircle2 } from 'lucide-react';
 import { useState, useEffect } from 'react';
-import { db } from '../firebase';
-import { doc, getDoc } from 'firebase/firestore';
+import { db } from '../supabase';
 import styles from './Donation.module.css';
 
 const DEFAULT_DONATE = {
@@ -25,9 +24,9 @@ const Donation = () => {
     useEffect(() => {
         const load = async () => {
             try {
-                const snap = await getDoc(doc(db, 'settings', 'global'));
-                if (snap.exists() && snap.data().donationPage) {
-                    setConfig(prev => ({ ...prev, ...snap.data().donationPage }));
+                const { data: res } = await db.from('settings').select('data').eq('id', 'global').single();
+                if (res && res.data && res.data.donationPage) {
+                    setConfig(prev => ({ ...prev, ...res.data.donationPage }));
                 }
             } catch (err) {
                 console.error('Failed to load donation config', err);
