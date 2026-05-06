@@ -109,24 +109,24 @@ const sanitizeData = (obj) => {
 // Helper to extract all image URLs from blocks
 const extractImages = (blocks) => {
     const urls = new Set();
+    const safeAdd = (url) => { if (url && typeof url === 'string') urls.add(url); };
     blocks.forEach(block => {
         const d = block.data || {};
         // Hero
-        if (d.bgImage) urls.add(d.bgImage);
-        if (d.carouselImages) d.carouselImages.forEach(u => urls.add(u));
+        safeAdd(d.bgImage);
+        if (d.carouselImages) d.carouselImages.forEach(u => safeAdd(u));
         // Image block
-        if (d.url) urls.add(d.url);
+        safeAdd(d.url);
         // Image Carousel block
-        if (d.images) d.images.forEach(img => urls.add(img.url));
-        // Services
-        if (d.items) d.items.forEach(it => { if (it.image) urls.add(it.image); });
+        if (d.images) d.images.forEach(img => safeAdd(img?.url));
+        // Services / Testimonials / Team
+        if (d.items) d.items.forEach(it => safeAdd(it?.image));
         // Custom block
-        if (d.image) urls.add(d.image);
-        // Testimonials/Team
-        if (d.items) d.items.forEach(it => { if (it.image) urls.add(it.image); });
+        safeAdd(d.image);
     });
     return urls;
 };
+
 
 const PageEditor = () => {
     const [blocks, setBlocks] = useState([]);
