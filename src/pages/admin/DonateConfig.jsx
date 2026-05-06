@@ -146,8 +146,9 @@ const DonateConfig = () => {
 
                     {showQrUpload && (
                         <ImageUploadOverlay
-                            onSelect={(url) => { updateField('qrImageUrl', url); setShowQrUpload(false); }}
-                            onClose={() => setShowQrUpload(false)}
+                            currentUrl={config.qrImageUrl}
+                            onUpload={(url) => { updateField('qrImageUrl', url); setShowQrUpload(false); }}
+                            onCancel={() => setShowQrUpload(false)}
                         />
                     )}
                 </section>
