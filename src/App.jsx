@@ -13,6 +13,7 @@ import ThemeDesigner from './pages/admin/ThemeDesigner';
 import DonateConfig from './pages/admin/DonateConfig';
 
 import ScrollProgress from './components/ui/ScrollProgress';
+import BackToTop from './components/ui/BackToTop';
 import LanguageTransitionOverlay from './components/ui/LanguageTransitionOverlay';
 
 // Public Layout includes Navbar and Footer
@@ -23,6 +24,7 @@ const PublicLayout = () => {
       <Navbar />
       <Outlet />
       <Footer />
+      <BackToTop />
     </>
   );
 };

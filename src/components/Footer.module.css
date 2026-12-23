@@ -24,29 +24,17 @@
     margin-bottom: 1.25rem;
 }
 
-.iconContainer {
-    background: var(--color-accent);
-    color: #ffffff;
-    width: 34px;
-    height: 34px;
-    border-radius: var(--radius-sm);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-
 .brandCol h2 {
-    font-family: var(--font-heading);
-    font-size: 1.35rem;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
     font-weight: 700;
     color: #ffffff;
     margin: 0;
-    letter-spacing: -0.02em;
+    letter-spacing: 0.04em;
 }
 
 .missionText {
-    color: #c2cec6;
+    color: #b7c2cd;
     line-height: 1.75;
     margin-bottom: 1.75rem;
     font-size: 0.95rem;
@@ -98,7 +86,7 @@
 }
 
 .linkCol a {
-    color: #c2cec6;
+    color: #b7c2cd;
     font-size: 0.92rem;
     transition: color var(--transition-fast), transform var(--transition-fast);
     display: inline-block;
@@ -115,40 +103,17 @@
 
 .bottomContent {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
+    text-align: center;
     gap: 1rem;
     font-size: 0.85rem;
-    color: #9cb0a3;
-}
-
-.backToTop {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    color: #c2cec6;
-    font-size: 0.85rem;
-    font-weight: 500;
-    padding: 0.4rem 0.75rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    transition: color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
-}
-
-.backToTop:hover {
-    color: #ffffff;
-    border-color: rgba(255, 255, 255, 0.2);
-    transform: translateY(-2px);
+    color: #8f9ead;
 }
 
 @media (max-width: 900px) {
     .grid {
         grid-template-columns: 1fr;
         gap: 2.5rem;
-    }
-
-    .bottomContent {
-        flex-direction: column;
-        text-align: center;
     }
 }

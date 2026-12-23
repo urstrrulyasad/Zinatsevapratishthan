@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { db } from '../supabase';
 
 // Static fallback components
@@ -15,6 +16,7 @@ import DynamicPage from './DynamicPage';
 
 const Home = () => {
     const [blocks, setBlocks] = useState(null); // null = loading, [] = fallback
+    const location = useLocation();
 
     useEffect(() => {
         let active = true;
@@ -34,6 +36,19 @@ const Home = () => {
         load();
         return () => { active = false; };
     }, []);
+
+    useEffect(() => {
+        if (blocks === null || !location.hash) return;
+        const targetId = location.hash.slice(1);
+        const timer = window.setTimeout(() => {
+            const el = document.getElementById(targetId);
+            if (el) {
+                const top = el.getBoundingClientRect().top + window.scrollY - 74;
+                window.scrollTo({ top, behavior: 'smooth' });
+            }
+        }, 60);
+        return () => window.clearTimeout(timer);
+    }, [blocks, location.hash]);
 
     // Smooth loading skeleton while Supabase responds
     if (blocks === null) {

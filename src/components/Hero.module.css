@@ -1,9 +1,9 @@
 .heroSection {
     position: relative;
     width: 100%;
-    min-height: 86vh;
+    min-height: clamp(460px, 58vh, 560px);
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     overflow: hidden;
     background-color: var(--color-secondary);
 }
@@ -19,9 +19,9 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center;
-    filter: brightness(0.8);
-    animation: kenBurns 24s ease-in-out infinite alternate;
+    object-position: center 35%;
+    filter: brightness(0.76) saturate(0.92);
+    animation: kenBurns 26s ease-in-out infinite alternate;
     will-change: transform;
 }
 
@@ -29,90 +29,214 @@
     position: absolute;
     inset: 0;
     background:
-        linear-gradient(95deg, rgba(15, 41, 30, 0.92) 0%, rgba(15, 41, 30, 0.74) 48%, rgba(15, 41, 30, 0.28) 100%),
-        linear-gradient(to top, rgba(15, 41, 30, 0.78) 0%, transparent 45%);
+        linear-gradient(92deg, rgba(16, 26, 37, 0.94) 0%, rgba(16, 26, 37, 0.78) 46%, rgba(16, 26, 37, 0.34) 76%, rgba(16, 26, 37, 0.65) 100%),
+        linear-gradient(to top, rgba(19, 30, 41, 0.98) 0%, rgba(19, 30, 41, 0.42) 34%, transparent 70%),
+        linear-gradient(to bottom, rgba(19, 30, 41, 0.55) 0%, transparent 24%);
+}
+
+.heroContainer {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 1280px;
+    padding-top: 3.5rem;
+}
+
+.heroGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(280px, 0.82fr);
+    gap: clamp(1.5rem, 3vw, 3rem);
+    align-items: end;
 }
 
 .content {
-    max-width: 700px;
-    padding: 5.5rem 0 6.5rem;
+    max-width: 660px;
+    padding: 0 0 3.25rem;
+    min-width: 0;
 }
 
-.kicker {
-    color: var(--color-accent-on-dark);
-    font-size: 0.9rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    margin-bottom: 1.25rem;
+.topEyebrow {
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: rgba(241, 245, 249, 0.86);
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid rgba(230, 198, 117, 0.42);
 }
 
 .title {
-    color: #ffffff;
-    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.6vw, 3.85rem);
     font-weight: 700;
-    line-height: 1.12;
-    letter-spacing: -0.02em;
-    margin-bottom: 1.4rem;
+    line-height: 1.08;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    margin: 0 0 0.5rem;
     text-wrap: balance;
+    background: var(--color-gold-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 3px 14px rgba(0, 0, 0, 0.58));
 }
 
-.highlight {
+.roleSubtitle {
+    font-family: var(--font-heading);
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    font-weight: 600;
     color: var(--color-accent-on-dark);
+    letter-spacing: 0.02em;
+    margin: 0 0 1.15rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
 }
 
 .subtitle {
-    color: rgba(226, 232, 240, 0.9);
-    font-size: 1.12rem;
-    line-height: 1.7;
-    margin-bottom: 2.25rem;
-    max-width: 560px;
+    color: rgba(241, 245, 249, 0.94);
+    font-size: clamp(0.95rem, 1.3vw, 1.04rem);
+    line-height: 1.65;
+    margin: 0 0 1.85rem;
+    max-width: 520px;
 }
 
 .buttonGroup {
     display: flex;
-    gap: 1rem;
+    gap: 0.9rem;
     align-items: center;
     flex-wrap: wrap;
 }
 
-.outlineBtn {
-    background-color: rgba(255, 255, 255, 0.08);
-    color: #ffffff;
-    padding: 0.78rem 1.8rem;
-    border-radius: var(--radius-sm);
+.navyBtn,
+.goldBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem 1.8rem;
+    border-radius: 3px;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
     font-weight: 600;
-    font-size: 0.95rem;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    backdrop-filter: blur(6px);
-    transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: #ffffff;
     white-space: nowrap;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
-.outlineBtn:hover {
-    border-color: rgba(255, 255, 255, 0.75);
-    background-color: rgba(255, 255, 255, 0.14);
+.navyBtn {
+    background-color: var(--color-primary);
+    border: 1px solid rgba(230, 198, 117, 0.34);
+    box-shadow: 0 10px 26px -12px rgba(0, 0, 0, 0.6);
+}
+
+.navyBtn:hover {
+    background-color: #1c2e41;
+    border-color: rgba(230, 198, 117, 0.68);
     transform: translateY(-2px);
 }
 
+.goldBtn {
+    background-color: #9e7d38;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 10px 26px -12px rgba(0, 0, 0, 0.55);
+}
+
+.goldBtn:hover {
+    background-color: var(--color-accent-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
 .trustStrip {
-    margin-top: 2.75rem;
-    padding-top: 1.25rem;
+    margin-top: 1.9rem;
+    padding-top: 1rem;
     border-top: 1px solid rgba(255, 255, 255, 0.14);
     display: flex;
     align-items: center;
-    gap: 0.65rem;
+    gap: 0.6rem;
     flex-wrap: wrap;
-    font-size: 0.88rem;
+    font-size: 0.84rem;
     color: rgba(203, 213, 225, 0.88);
 }
 
 .trustLabel {
-    color: #ffffff;
+    color: var(--color-accent-on-dark);
     font-weight: 600;
 }
 
 .trustSep {
-    color: rgba(148, 163, 184, 0.65);
+    color: rgba(148, 163, 184, 0.6);
+}
+
+/* Right Founder Showcase Portrait — sits flush on hero floor, zero overlap */
+.portraitColumn {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    min-width: 0;
+}
+
+.portraitFrame {
+    position: relative;
+    width: 100%;
+    max-width: 390px;
+    aspect-ratio: 4 / 4.4;
+    border-radius: 8px 8px 0 0;
+    overflow: hidden;
+    border: 1px solid rgba(230, 198, 117, 0.34);
+    border-bottom: none;
+    background: var(--color-secondary);
+    box-shadow: 0 24px 56px -22px rgba(0, 0, 0, 0.72);
+}
+
+.portraitImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 18%;
+    display: block;
+}
+
+.portraitFade {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to top, rgba(19, 30, 41, 0.96) 0%, rgba(19, 30, 41, 0.5) 28%, transparent 56%),
+        linear-gradient(90deg, rgba(19, 30, 41, 0.2) 0%, transparent 22%, transparent 78%, rgba(19, 30, 41, 0.2) 100%);
+    pointer-events: none;
+}
+
+.portraitCaption {
+    position: absolute;
+    left: 1.25rem;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.captionName {
+    font-family: var(--font-display);
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--color-accent-on-dark);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+}
+
+.captionRole {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    color: rgba(241, 245, 249, 0.9);
+    letter-spacing: 0.03em;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
 }
 
 /* Staggered hero entrance */
@@ -122,19 +246,19 @@
 .stagger4,
 .stagger5 {
     opacity: 0;
-    animation: heroSlideUp 780ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: heroSlideUp 760ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.stagger1 { animation-delay: 60ms; }
-.stagger2 { animation-delay: 140ms; }
-.stagger3 { animation-delay: 240ms; }
-.stagger4 { animation-delay: 340ms; }
-.stagger5 { animation-delay: 440ms; }
+.stagger1 { animation-delay: 40ms; }
+.stagger2 { animation-delay: 120ms; }
+.stagger3 { animation-delay: 220ms; }
+.stagger4 { animation-delay: 320ms; }
+.stagger5 { animation-delay: 400ms; }
 
 @keyframes heroSlideUp {
     from {
         opacity: 0;
-        transform: translate3d(0, 22px, 0);
+        transform: translate3d(0, 18px, 0);
     }
     to {
         opacity: 1;
@@ -142,62 +266,77 @@
     }
 }
 
-.scrollCue {
-    position: absolute;
-    bottom: 2rem;
-    right: 2.5rem;
-    z-index: 10;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-size: 0.8rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    color: rgba(226, 232, 240, 0.8);
-    animation: floatSlow 3.4s ease-in-out infinite;
-    transition: color var(--transition-fast);
-}
-
-.scrollCue:hover {
-    color: #ffffff;
-}
-
 .bottomFade {
     position: absolute;
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 90px;
-    background: linear-gradient(to top, var(--color-background) 0%, transparent 100%);
+    height: 76px;
+    background: linear-gradient(to top, var(--color-secondary) 0%, transparent 100%);
     z-index: 4;
     pointer-events: none;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 960px) {
     .heroSection {
-        min-height: 78vh;
+        min-height: auto;
     }
 
-    .gradientMask {
-        background: linear-gradient(to top, rgba(15, 41, 30, 0.94) 0%, rgba(15, 41, 30, 0.6) 100%);
+    .heroContainer {
+        padding-top: 2.75rem;
+        padding-bottom: 2.5rem;
+    }
+
+    .heroGrid {
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
     }
 
     .content {
-        padding: 4rem 0 5rem;
+        padding: 0;
+        max-width: 100%;
     }
 
-    .scrollCue {
-        display: none;
+    .portraitColumn {
+        justify-content: center;
+    }
+
+    .portraitFrame {
+        max-width: 340px;
+        aspect-ratio: 4 / 4.2;
+        border-radius: 8px;
+        border-bottom: 1px solid rgba(230, 198, 117, 0.34);
+    }
+}
+
+@media (max-width: 640px) {
+    .heroContainer {
+        padding-top: 2.25rem;
+        padding-bottom: 2rem;
+    }
+
+    .gradientMask {
+        background: linear-gradient(to top, rgba(19, 30, 41, 0.96) 0%, rgba(19, 30, 41, 0.78) 100%);
     }
 
     .buttonGroup {
         width: 100%;
     }
 
-    .buttonGroup a {
-        flex: 1;
-        min-width: 140px;
-        text-align: center;
-        justify-content: center;
+    .navyBtn,
+    .goldBtn {
+        flex: 1 1 140px;
+        padding: 0.8rem 1rem;
+    }
+
+    .portraitFrame {
+        max-width: 280px;
+        aspect-ratio: 4 / 4;
+    }
+
+    .portraitCaption {
+        left: 1rem;
+        right: 1rem;
+        bottom: 1rem;
     }
 }

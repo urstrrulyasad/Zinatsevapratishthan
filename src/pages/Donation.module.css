@@ -161,7 +161,7 @@
 
 .iconBtn:hover {
     color: var(--color-primary);
-    background-color: rgba(15, 41, 30, 0.06);
+    background-color: rgba(19, 30, 41, 0.06);
 }
 
 .copiedState {
@@ -251,5 +251,16 @@
     .qrCard,
     .bankCard {
         padding: 2rem 1.5rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .heroBand {
+        padding: 3.25rem 0 3rem;
+    }
+
+    .contentWrapper {
+        margin-top: 0;
+        padding-top: 1.75rem;
     }
 }

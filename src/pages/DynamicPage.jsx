@@ -65,6 +65,16 @@ const DynamicPage = ({ initialBlocks = null }) => {
 
     if ((initialBlocks === null && loading) || !blocks) return null;
 
+    const teamBlock = blocks.find((b) => b.type === 'team');
+    const servicesBlock = blocks.find((b) => b.type === 'services');
+    const galleryBlock = blocks.find((b) => b.type === 'gallery');
+    const contactBlock = blocks.find((b) => b.type === 'contact');
+
+    const founder = teamBlock?.data?.items?.[0] || null;
+    const serviceItems = servicesBlock?.data?.items || [];
+    const galleryItems = galleryBlock?.data?.images || [];
+    const contactInfo = contactBlock?.data || null;
+
     return (
         <main>
             {blocks.map(block => {
@@ -73,8 +83,18 @@ const DynamicPage = ({ initialBlocks = null }) => {
                 const sectionId = SECTION_ID_MAP[block.type];
                 return (
                     <div key={block.id} id={sectionId || undefined}>
-                        <Component data={block.data} editMode={false} />
-                        {block.type === 'hero' && <ImpactStrip />}
+                        <Component
+                            data={block.data}
+                            editMode={false}
+                            {...(block.type === 'hero' ? { founder } : {})}
+                        />
+                        {block.type === 'hero' && (
+                            <ImpactStrip
+                                serviceItems={serviceItems}
+                                galleryItems={galleryItems}
+                                contactInfo={contactInfo}
+                            />
+                        )}
                     </div>
                 );
             })}

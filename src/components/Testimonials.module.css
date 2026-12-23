@@ -92,7 +92,7 @@
     height: 52px;
     border-radius: 50%;
     object-fit: cover;
-    background: #e8ebe6;
+    background: #e5e9ed;
 }
 
 .name {
@@ -152,7 +152,7 @@
     height: 3px;
     flex: 1;
     border-radius: 99px;
-    background-color: rgba(15, 41, 30, 0.14);
+    background-color: rgba(19, 30, 41, 0.14);
     transition: background-color 280ms ease;
     cursor: pointer;
     padding: 0;

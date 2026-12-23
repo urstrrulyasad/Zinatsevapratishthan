@@ -56,11 +56,11 @@
     aspect-ratio: 4 / 3;
     overflow: hidden;
     border-radius: var(--radius-lg);
-    background: #e8ebe6;
+    background: #e5e9ed;
     cursor: pointer;
     padding: 0;
     text-align: left;
-    border: 1px solid rgba(15, 41, 30, 0.06);
+    border: 1px solid rgba(19, 30, 41, 0.08);
 }
 
 .featured .imageContainer {
@@ -85,7 +85,7 @@
     position: absolute;
     inset: 0;
     padding: 1.25rem;
-    background: linear-gradient(to top, rgba(15, 41, 30, 0.84) 0%, rgba(15, 41, 30, 0.22) 55%, transparent 100%);
+    background: linear-gradient(to top, rgba(19, 30, 41, 0.86) 0%, rgba(19, 30, 41, 0.24) 55%, transparent 100%);
     display: flex;
     align-items: flex-end;
     justify-content: space-between;

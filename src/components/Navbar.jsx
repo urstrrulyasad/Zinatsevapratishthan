@@ -1,9 +1,10 @@
-import { Heart, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { db } from '../supabase';
 import { useLanguage } from '../context/LanguageContext';
 import LanguageSwitcher from './ui/LanguageSwitcher';
+import BrandCrest from './ui/BrandCrest';
 import styles from './Navbar.module.css';
 
 const Navbar = () => {
@@ -59,13 +60,22 @@ const Navbar = () => {
         return () => window.removeEventListener('scroll', handleScroll);
     }, [location.pathname]);
 
+    useEffect(() => {
+        if (!mobileOpen) return;
+        const onKey = (e) => {
+            if (e.key === 'Escape') setMobileOpen(false);
+        };
+        document.addEventListener('keydown', onKey);
+        return () => document.removeEventListener('keydown', onKey);
+    }, [mobileOpen]);
+
     const handleNavClick = (e, targetId) => {
         setMobileOpen(false);
         if (location.pathname === '/') {
             e.preventDefault();
             const element = document.getElementById(targetId);
             if (element) {
-                const navHeight = 76;
+                const navHeight = 74;
                 const elementPosition = element.getBoundingClientRect().top + window.scrollY;
                 window.scrollTo({ top: elementPosition - navHeight, behavior: 'smooth' });
                 window.history.pushState(null, '', `#${targetId}`);
@@ -90,12 +100,18 @@ const Navbar = () => {
 
     return (
         <header className={`${styles.navbar} ${scrolled ? styles.navbarScrolled : ''}`}>
-            <div className={`container ${styles.navContainer}`}>
+            <div className={styles.navContainer}>
                 <Link to="/" className={styles.brand} onClick={() => setMobileOpen(false)}>
-                    <span className={styles.iconContainer} aria-hidden="true">
-                        <Heart size={18} strokeWidth={2.4} />
+                    <BrandCrest size={42} className={styles.crest} />
+                    <span className={styles.brandLockup}>
+                        <span className={styles.brandName}>Zinat Janseva Pratisthan</span>
+                        <span className={styles.brandDividerRow}>
+                            <span className={styles.brandRule} aria-hidden="true" />
+                            <span className={styles.brandCity}>Latur</span>
+                            <span className={styles.brandRule} aria-hidden="true" />
+                        </span>
+                        <span className={styles.brandTagline}>Empowering Communities</span>
                     </span>
-                    <span className={styles.brandName}>Zinat Janseva Pratisthan</span>
                 </Link>
 
                 <nav className={styles.navMenu} aria-label="Primary navigation">
@@ -103,7 +119,7 @@ const Navbar = () => {
                         <Link
                             key={item.id}
                             to={`/#${item.id}`}
-                            className={isHome && activeSection === item.id ? styles.activeLink : ''}
+                            className={`${styles.navLink} ${isHome && activeSection === item.id ? styles.activeLink : ''}`}
                             onClick={(e) => handleNavClick(e, item.id)}
                         >
                             {item.label}
@@ -112,57 +128,88 @@ const Navbar = () => {
                 </nav>
 
                 <div className={styles.actions}>
-                    <LanguageSwitcher variant="navbar" />
+                    <div className={styles.navLangWrap}>
+                        <LanguageSwitcher variant="navbar" />
+                    </div>
 
                     {isExternalLink ? (
-                        <a href={donateLink} target="_blank" rel="noopener noreferrer" className={`btn-primary ${styles.donateBtn}`}>
+                        <a
+                            href={donateLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={styles.donateBtn}
+                        >
                             {donateText}
                         </a>
                     ) : (
-                        <Link to={donateLink} className={`btn-primary ${styles.donateBtn}`} onClick={() => setMobileOpen(false)}>
+                        <Link
+                            to={donateLink}
+                            className={styles.donateBtn}
+                            onClick={() => setMobileOpen(false)}
+                        >
                             {donateText}
                         </Link>
                     )}
 
                     <button
                         type="button"
-                        className={styles.mobileToggle}
+                        className={`${styles.mobileToggle} ${mobileOpen ? styles.mobileToggleOpen : ''}`}
                         onClick={() => setMobileOpen((open) => !open)}
                         aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
                         aria-expanded={mobileOpen}
                     >
-                        {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+                        {mobileOpen ? <X size={20} strokeWidth={2.2} /> : <Menu size={20} strokeWidth={2.2} />}
                     </button>
                 </div>
             </div>
 
             {mobileOpen && (
-                <div className={styles.mobileDrawer}>
-                    <nav className={styles.mobileNav} aria-label="Mobile navigation">
-                        {navItems.map((item) => (
-                            <Link
-                                key={item.id}
-                                to={`/#${item.id}`}
-                                className={isHome && activeSection === item.id ? styles.mobileActiveLink : ''}
-                                onClick={(e) => handleNavClick(e, item.id)}
-                            >
-                                {item.label}
-                            </Link>
-                        ))}
-                        <div className={styles.mobileLangWrap}>
-                            <LanguageSwitcher variant="drawer" onSelect={() => setMobileOpen(false)} />
-                        </div>
-                        {isExternalLink ? (
-                            <a href={donateLink} target="_blank" rel="noopener noreferrer" className={`btn-primary ${styles.mobileDonateBtn}`}>
-                                {donateText}
-                            </a>
-                        ) : (
-                            <Link to={donateLink} className={`btn-primary ${styles.mobileDonateBtn}`} onClick={() => setMobileOpen(false)}>
-                                {donateText}
-                            </Link>
-                        )}
-                    </nav>
-                </div>
+                <>
+                    <div
+                        className={styles.drawerBackdrop}
+                        aria-hidden="true"
+                        onClick={() => setMobileOpen(false)}
+                    />
+                    <div className={styles.mobileDrawer}>
+                        <nav className={styles.mobileNav} aria-label="Mobile navigation">
+                            {navItems.map((item) => (
+                                <Link
+                                    key={item.id}
+                                    to={`/#${item.id}`}
+                                    className={`${styles.mobileNavLink} ${isHome && activeSection === item.id ? styles.mobileActiveLink : ''}`}
+                                    onClick={(e) => handleNavClick(e, item.id)}
+                                >
+                                    {item.label}
+                                </Link>
+                            ))}
+
+                            <div className={styles.drawerDivider} />
+
+                            <div className={styles.mobileLangWrap}>
+                                <LanguageSwitcher variant="drawer" onSelect={() => setMobileOpen(false)} />
+                            </div>
+
+                            {isExternalLink ? (
+                                <a
+                                    href={donateLink}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className={styles.mobileDonateBtn}
+                                >
+                                    {donateText}
+                                </a>
+                            ) : (
+                                <Link
+                                    to={donateLink}
+                                    className={styles.mobileDonateBtn}
+                                    onClick={() => setMobileOpen(false)}
+                                >
+                                    {donateText}
+                                </Link>
+                            )}
+                        </nav>
+                    </div>
+                </>
             )}
         </header>
     );

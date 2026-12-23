@@ -23,7 +23,7 @@
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     gap: 1.5rem;
 }
 
@@ -101,7 +101,7 @@
 }
 
 .addBtn:hover {
-    background: rgba(180, 83, 9, 0.16);
+    background: rgba(142, 110, 46, 0.18);
     color: var(--color-accent-hover);
 }
 

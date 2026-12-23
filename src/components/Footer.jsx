@@ -1,11 +1,14 @@
 import { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import styles from './Footer.module.css';
-import { Facebook, Twitter, Instagram, Linkedin, Heart, ArrowUp } from 'lucide-react';
+import { Facebook, Twitter, Instagram, Linkedin } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { db } from '../supabase';
+import BrandCrest from './ui/BrandCrest';
 
 const Footer = () => {
     const { t } = useLanguage();
+    const location = useLocation();
     const [footerData, setFooterData] = useState({});
     const [navLabels, setNavLabels] = useState({});
 
@@ -23,8 +26,16 @@ const Footer = () => {
         load();
     }, []);
 
-    const scrollToTop = () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+    const handleSectionClick = (e, targetId) => {
+        if (location.pathname === '/') {
+            e.preventDefault();
+            const el = document.getElementById(targetId);
+            if (el) {
+                const top = el.getBoundingClientRect().top + window.scrollY - 74;
+                window.scrollTo({ top, behavior: 'smooth' });
+                window.history.pushState(null, '', `#${targetId}`);
+            }
+        }
     };
 
     return (
@@ -33,41 +44,39 @@ const Footer = () => {
                 <div className={styles.grid}>
                     <div className={styles.brandCol}>
                         <div className={styles.brand}>
-                            <span className={styles.iconContainer} aria-hidden="true">
-                                <Heart size={18} strokeWidth={2.4} />
-                            </span>
+                            <BrandCrest size={44} variant="light" />
                             <h2>{footerData.orgName || 'Zinat Janseva Pratisthan'}</h2>
                         </div>
                         <p className={styles.missionText}>
                             {footerData.tagline || t('footer.tagline')}
                         </p>
                         <div className={styles.socialLinks}>
-                            <a href="#contact" aria-label="Facebook"><Facebook size={18} /></a>
-                            <a href="#contact" aria-label="Twitter"><Twitter size={18} /></a>
-                            <a href="#contact" aria-label="Instagram"><Instagram size={18} /></a>
-                            <a href="#contact" aria-label="LinkedIn"><Linkedin size={18} /></a>
+                            <Link to="/#contact" onClick={(e) => handleSectionClick(e, 'contact')} aria-label="Facebook"><Facebook size={18} /></Link>
+                            <Link to="/#contact" onClick={(e) => handleSectionClick(e, 'contact')} aria-label="Twitter"><Twitter size={18} /></Link>
+                            <Link to="/#contact" onClick={(e) => handleSectionClick(e, 'contact')} aria-label="Instagram"><Instagram size={18} /></Link>
+                            <Link to="/#contact" onClick={(e) => handleSectionClick(e, 'contact')} aria-label="LinkedIn"><Linkedin size={18} /></Link>
                         </div>
                     </div>
 
                     <div className={styles.linkCol}>
                         <h3>{t('footer.quickLinks')}</h3>
                         <ul>
-                            <li><a href="#home">{navLabels.home || t('nav.home')}</a></li>
-                            <li><a href="#services">{navLabels.services || t('nav.services')}</a></li>
-                            <li><a href="#gallery">{navLabels.gallery || t('nav.gallery')}</a></li>
-                            <li><a href="#testimonials">{navLabels.testimonials || t('nav.testimonials')}</a></li>
-                            <li><a href="#team">{navLabels.team || t('nav.team')}</a></li>
-                            <li><a href="#contact">{navLabels.contact || t('nav.contact')}</a></li>
+                            <li><Link to="/#home" onClick={(e) => handleSectionClick(e, 'home')}>{navLabels.home || t('nav.home')}</Link></li>
+                            <li><Link to="/#services" onClick={(e) => handleSectionClick(e, 'services')}>{navLabels.services || t('nav.services')}</Link></li>
+                            <li><Link to="/#gallery" onClick={(e) => handleSectionClick(e, 'gallery')}>{navLabels.gallery || t('nav.gallery')}</Link></li>
+                            <li><Link to="/#testimonials" onClick={(e) => handleSectionClick(e, 'testimonials')}>{navLabels.testimonials || t('nav.testimonials')}</Link></li>
+                            <li><Link to="/#team" onClick={(e) => handleSectionClick(e, 'team')}>{navLabels.team || t('nav.team')}</Link></li>
+                            <li><Link to="/#contact" onClick={(e) => handleSectionClick(e, 'contact')}>{navLabels.contact || t('nav.contact')}</Link></li>
                         </ul>
                     </div>
 
                     <div className={styles.linkCol}>
                         <h3>Programs</h3>
                         <ul>
-                            <li><a href="#services">Healthcare (MRI / CT)</a></li>
-                            <li><a href="#services">Health Awareness</a></li>
-                            <li><a href="#services">Women Empowerment</a></li>
-                            <li><a href="#services">Cultural Education</a></li>
+                            <li><Link to="/#services" onClick={(e) => handleSectionClick(e, 'services')}>Healthcare (MRI / CT)</Link></li>
+                            <li><Link to="/#services" onClick={(e) => handleSectionClick(e, 'services')}>Health Awareness</Link></li>
+                            <li><Link to="/#services" onClick={(e) => handleSectionClick(e, 'services')}>Women Empowerment</Link></li>
+                            <li><Link to="/#services" onClick={(e) => handleSectionClick(e, 'services')}>Cultural Education</Link></li>
                         </ul>
                     </div>
                 </div>
@@ -76,10 +85,6 @@ const Footer = () => {
             <div className={styles.footerBottom}>
                 <div className={`container ${styles.bottomContent}`}>
                     <p>{footerData.copyright || t('footer.copyright')}</p>
-                    <button type="button" onClick={scrollToTop} className={styles.backToTop}>
-                        <span>Back to top</span>
-                        <ArrowUp size={15} />
-                    </button>
                 </div>
             </div>
         </footer>

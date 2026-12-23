@@ -108,7 +108,7 @@ const LanguageSwitcher = ({ variant = 'navbar', onSelect }) => {
                     <Globe size={16} className={styles.globeIcon} />
                 )}
                 <span className={styles.triggerText}>
-                    {variant === 'drawer' ? `${current.native} (${current.name})` : current.name === 'English' ? 'EN' : current.native}
+                    {variant === 'drawer' ? `${current.native} (${current.name})` : lang.toUpperCase()}
                 </span>
                 <ChevronDown size={14} className={`${styles.chevron} ${open ? styles.chevronOpen : ''}`} />
             </button>

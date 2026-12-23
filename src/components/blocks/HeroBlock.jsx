@@ -1,15 +1,23 @@
 import { useState, useEffect } from 'react';
-import { Settings, Image as ImageIcon, ArrowRight } from 'lucide-react';
+import { Settings, Image as ImageIcon } from 'lucide-react';
 import ImageUploadOverlay from '../admin/ImageUploadOverlay';
 import styles from './Blocks.module.css';
 
-const HeroBlock = ({ data, editMode, onUpdate }) => {
+const DEFAULT_FOUNDER = {
+    name: 'Dr. Nisar Shaikh',
+    role: 'President and Founder',
+    image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=900',
+};
+
+const HeroBlock = ({ data, editMode, onUpdate, founder }) => {
     const [uploadingBg, setUploadingBg] = useState(false);
     const [uploadingSlide, setUploadingSlide] = useState(false);
     const [currentSlide, setCurrentSlide] = useState(0);
+    const [portraitFailed, setPortraitFailed] = useState(false);
 
     const useCarousel = data.useCarousel || false;
     const slides = data.carouselImages || [];
+    const activeFounder = founder || DEFAULT_FOUNDER;
 
     const handleEdit = (field, value) => {
         if (editMode && onUpdate) onUpdate({ ...data, [field]: value });
@@ -30,14 +38,33 @@ const HeroBlock = ({ data, editMode, onUpdate }) => {
         if (currentSlide >= slides.length - 1) setCurrentSlide(Math.max(0, slides.length - 2));
     };
 
+    const resolveTarget = (label = '', explicitLink = '', fallbackId = 'services') => {
+        if (explicitLink && explicitLink.startsWith('#')) {
+            return explicitLink.slice(1);
+        }
+        const normalized = String(label).toLowerCase();
+        if (normalized.includes('contact') || normalized.includes('reach') || normalized.includes('touch')) return 'contact';
+        if (normalized.includes('service') || normalized.includes('impact') || normalized.includes('program')) return 'services';
+        if (normalized.includes('founder') || normalized.includes('team') || normalized.includes('leader') || normalized.includes('about')) return 'team';
+        if (normalized.includes('gallery') || normalized.includes('photo') || normalized.includes('moment')) return 'gallery';
+        if (normalized.includes('testimonial') || normalized.includes('story') || normalized.includes('review')) return 'testimonials';
+        return fallbackId;
+    };
+
     const scrollToSection = (sectionId) => {
         if (editMode) return;
         const el = document.getElementById(sectionId);
         if (el) {
-            const top = el.getBoundingClientRect().top + window.scrollY - 76;
+            const top = el.getBoundingClientRect().top + window.scrollY - 74;
             window.scrollTo({ top, behavior: 'smooth' });
+            window.history.pushState(null, '', `#${sectionId}`);
         }
     };
+
+    const primaryLabel = data.ctaText || 'Our Services';
+    const secondaryLabel = data.ctaText2 || 'Contact Us';
+    const primaryTarget = resolveTarget(primaryLabel, data.ctaLink, 'services');
+    const secondaryTarget = resolveTarget(secondaryLabel, data.ctaLink2, 'contact');
 
     useEffect(() => {
         if (useCarousel && slides.length > 1 && !editMode) {
@@ -107,59 +134,82 @@ const HeroBlock = ({ data, editMode, onUpdate }) => {
             )}
 
             <div className={styles.heroInner}>
-                <div className={styles.heroContent}>
-                    <span
-                        className={styles.heroBadge}
-                        contentEditable={editMode}
-                        suppressContentEditableWarning
-                        onBlur={(e) => handleEdit('badge', e.target.innerText)}
-                    >
-                        {data.badge || 'Sewa Hi Dharm Hai'}
-                    </span>
-                    <h1
-                        className={styles.heroTitle}
-                        contentEditable={editMode}
-                        suppressContentEditableWarning
-                        onBlur={(e) => handleEdit('title', e.target.innerText)}
-                    >
-                        {data.title || 'Empowering Communities, Saving Lives'}
-                    </h1>
-                    <p
-                        className={styles.heroSubtitle}
-                        contentEditable={editMode}
-                        suppressContentEditableWarning
-                        onBlur={(e) => handleEdit('subtitle', e.target.innerText)}
-                    >
-                        {data.subtitle || 'Zinat Janseva Pratisthan, Latur.'}
-                    </p>
-                    <div className={styles.heroButtons}>
-                        <button
-                            type="button"
-                            className={styles.heroPrimaryBtn}
-                            onClick={() => scrollToSection('services')}
+                <div className={styles.heroGrid}>
+                    <div className={styles.heroContent}>
+                        <span className={styles.heroEyebrow}>
+                            Zinat Janseva Pratisthan, Latur
+                        </span>
+                        <h1
+                            className={styles.heroTitle}
+                            contentEditable={editMode}
+                            suppressContentEditableWarning
+                            onBlur={(e) => handleEdit('title', e.target.innerText)}
                         >
-                            <span>{data.ctaText || 'Our Services'}</span>
-                            <ArrowRight size={17} />
-                        </button>
-                        <button
-                            type="button"
-                            className={styles.heroOutlineBtn}
-                            onClick={() => scrollToSection('contact')}
+                            {data.title || activeFounder.name}
+                        </h1>
+                        <p
+                            className={styles.heroBadge}
+                            contentEditable={editMode}
+                            suppressContentEditableWarning
+                            onBlur={(e) => handleEdit('badge', e.target.innerText)}
                         >
-                            {data.ctaText2 || 'Contact Us'}
-                        </button>
-                    </div>
-                    {data.showTaxBadge !== false && (
-                        <div className={styles.taxBanner}>
-                            <span className={styles.taxBadgeLabel}>80G Certified Trust</span>
-                            <span aria-hidden="true">·</span>
-                            <p
-                                contentEditable={editMode}
-                                suppressContentEditableWarning
-                                onBlur={(e) => handleEdit('taxText', e.target.innerText)}
+                            {data.badge || activeFounder.role || 'President and Founder'}
+                        </p>
+                        <p
+                            className={styles.heroSubtitle}
+                            contentEditable={editMode}
+                            suppressContentEditableWarning
+                            onBlur={(e) => handleEdit('subtitle', e.target.innerText)}
+                        >
+                            {data.subtitle || 'Join us in our mission to serve the Latur community. Discover our impactful healthcare and educational initiatives.'}
+                        </p>
+                        <div className={styles.heroButtons}>
+                            <button
+                                type="button"
+                                className={styles.heroPrimaryBtn}
+                                onClick={() => scrollToSection(primaryTarget)}
                             >
-                                {data.taxText || 'All donations are eligible for tax exemption under section 80G.'}
-                            </p>
+                                <span>{primaryLabel}</span>
+                            </button>
+                            <button
+                                type="button"
+                                className={styles.heroOutlineBtn}
+                                onClick={() => scrollToSection(secondaryTarget)}
+                            >
+                                {secondaryLabel}
+                            </button>
+                        </div>
+                        {data.showTaxBadge !== false && (
+                            <div className={styles.taxBanner}>
+                                <span className={styles.taxBadgeLabel}>80G Certified Trust</span>
+                                <span aria-hidden="true">·</span>
+                                <p
+                                    contentEditable={editMode}
+                                    suppressContentEditableWarning
+                                    onBlur={(e) => handleEdit('taxText', e.target.innerText)}
+                                >
+                                    {data.taxText || 'All donations are eligible for tax exemption under section 80G.'}
+                                </p>
+                            </div>
+                        )}
+                    </div>
+
+                    {!portraitFailed && activeFounder.image && (
+                        <div className={styles.heroPortraitCol}>
+                            <div className={styles.heroPortraitFrame}>
+                                <img
+                                    src={activeFounder.image}
+                                    alt={`${activeFounder.name || 'Founder'}, ${activeFounder.role || 'President'}`}
+                                    className={styles.heroPortraitImg}
+                                    referrerPolicy="no-referrer"
+                                    onError={() => setPortraitFailed(true)}
+                                />
+                                <div className={styles.heroPortraitFade} aria-hidden="true" />
+                                <div className={styles.heroPortraitCaption}>
+                                    <span className={styles.heroCaptionName}>{activeFounder.name}</span>
+                                    <span className={styles.heroCaptionRole}>{activeFounder.role}</span>
+                                </div>
+                            </div>
                         </div>
                     )}
                 </div>

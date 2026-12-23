@@ -30,7 +30,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 10px rgba(180, 83, 9, 0.28);
+    box-shadow: 0 4px 10px rgba(142, 110, 46, 0.3);
 }
 
 .brand h2 {
@@ -82,7 +82,7 @@
 }
 
 .activeMenu:hover {
-    background-color: rgba(180, 83, 9, 0.16);
+    background-color: rgba(142, 110, 46, 0.18);
 }
 
 /* Language Dropdown */

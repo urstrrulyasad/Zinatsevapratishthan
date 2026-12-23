@@ -5,6 +5,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import styles from './ThemeDesigner.module.css';
 
 const FONT_OPTIONS = [
+    { label: 'Cinzel (Display Serif)', value: "'Cinzel', Georgia, serif" },
     { label: 'Lora (Serif)', value: "'Lora', Georgia, serif" },
     { label: 'Merriweather (Serif)', value: "'Merriweather', Georgia, serif" },
     { label: 'Plus Jakarta Sans', value: "'Plus Jakarta Sans', sans-serif" },
