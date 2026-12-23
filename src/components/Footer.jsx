@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import styles from './Footer.module.css';
-import { Facebook, Twitter, Instagram, Linkedin, Heart } from 'lucide-react';
+import { Facebook, Twitter, Instagram, Linkedin, Heart, ArrowUp } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { db } from '../supabase';
 
@@ -18,35 +18,37 @@ const Footer = () => {
                     if (data.footer) setFooterData(data.footer);
                     if (data.navLabels) setNavLabels(data.navLabels);
                 }
-            } catch (e) { /* use defaults */ }
+            } catch { /* use defaults */ }
         };
         load();
     }, []);
+
+    const scrollToTop = () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
 
     return (
         <footer className={styles.footer}>
             <div className={`container ${styles.footerTop}`}>
                 <div className={styles.grid}>
-                    {/* Brand Column */}
                     <div className={styles.brandCol}>
                         <div className={styles.brand}>
-                            <div className={styles.iconContainer}>
-                                <Heart size={20} className={styles.logoIcon} strokeWidth={2.5} />
-                            </div>
-                            <h2>{footerData.orgName || 'Zinat Pratisthan'}</h2>
+                            <span className={styles.iconContainer} aria-hidden="true">
+                                <Heart size={18} strokeWidth={2.4} />
+                            </span>
+                            <h2>{footerData.orgName || 'Zinat Janseva Pratisthan'}</h2>
                         </div>
                         <p className={styles.missionText}>
                             {footerData.tagline || t('footer.tagline')}
                         </p>
                         <div className={styles.socialLinks}>
-                            <a href="#" aria-label="Facebook"><Facebook size={20} /></a>
-                            <a href="#" aria-label="Twitter"><Twitter size={20} /></a>
-                            <a href="#" aria-label="Instagram"><Instagram size={20} /></a>
-                            <a href="#" aria-label="LinkedIn"><Linkedin size={20} /></a>
+                            <a href="#contact" aria-label="Facebook"><Facebook size={18} /></a>
+                            <a href="#contact" aria-label="Twitter"><Twitter size={18} /></a>
+                            <a href="#contact" aria-label="Instagram"><Instagram size={18} /></a>
+                            <a href="#contact" aria-label="LinkedIn"><Linkedin size={18} /></a>
                         </div>
                     </div>
 
-                    {/* Quick Links Column */}
                     <div className={styles.linkCol}>
                         <h3>{t('footer.quickLinks')}</h3>
                         <ul>
@@ -59,11 +61,10 @@ const Footer = () => {
                         </ul>
                     </div>
 
-                    {/* Contact Column */}
                     <div className={styles.linkCol}>
-                        <h3>{t('footer.contactInfo')}</h3>
+                        <h3>Programs</h3>
                         <ul>
-                            <li><a href="#services">Healthcare (MRI/CT)</a></li>
+                            <li><a href="#services">Healthcare (MRI / CT)</a></li>
                             <li><a href="#services">Health Awareness</a></li>
                             <li><a href="#services">Women Empowerment</a></li>
                             <li><a href="#services">Cultural Education</a></li>
@@ -73,14 +74,12 @@ const Footer = () => {
             </div>
 
             <div className={styles.footerBottom}>
-                <div className="container">
-                    <div className={styles.bottomContent}>
-                        <p>{footerData.copyright || t('footer.copyright')}</p>
-                        <div className={styles.legalLinks}>
-                            <a href="#">Privacy Policy</a>
-                            <a href="#">Terms of Service</a>
-                        </div>
-                    </div>
+                <div className={`container ${styles.bottomContent}`}>
+                    <p>{footerData.copyright || t('footer.copyright')}</p>
+                    <button type="button" onClick={scrollToTop} className={styles.backToTop}>
+                        <span>Back to top</span>
+                        <ArrowUp size={15} />
+                    </button>
                 </div>
             </div>
         </footer>

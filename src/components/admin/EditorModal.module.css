@@ -115,7 +115,7 @@
 .inputGroup textarea:focus {
     outline: none;
     border-color: var(--color-accent);
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+    box-shadow: 0 0 0 3px var(--color-accent-ring);
 }
 
 .helpText {
@@ -163,7 +163,7 @@
 }
 
 .saveBtn:hover:not(:disabled) {
-    background: #059669;
+    background: var(--color-accent-hover);
 }
 
 .saveBtn:disabled,

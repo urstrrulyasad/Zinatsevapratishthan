@@ -12,10 +12,14 @@ import PageEditor from './pages/admin/PageEditor';
 import ThemeDesigner from './pages/admin/ThemeDesigner';
 import DonateConfig from './pages/admin/DonateConfig';
 
+import ScrollProgress from './components/ui/ScrollProgress';
+import LanguageTransitionOverlay from './components/ui/LanguageTransitionOverlay';
+
 // Public Layout includes Navbar and Footer
 const PublicLayout = () => {
   return (
     <>
+      <ScrollProgress />
       <Navbar />
       <Outlet />
       <Footer />
@@ -27,6 +31,7 @@ function App() {
   return (
     <ThemeProvider>
       <LanguageProvider>
+        <LanguageTransitionOverlay />
         <Router>
           <Routes>
             {/* Public Routes */}

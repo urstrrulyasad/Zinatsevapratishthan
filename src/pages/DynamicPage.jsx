@@ -12,6 +12,7 @@ import TeamBlock from '../components/blocks/TeamBlock';
 import ContactBlock from '../components/blocks/ContactBlock';
 import SpacerBlock from '../components/blocks/SpacerBlock';
 import CustomBlock from '../components/blocks/CustomBlock';
+import ImpactStrip from '../components/ui/ImpactStrip';
 
 const BLOCK_COMPONENTS = {
     hero: HeroBlock,
@@ -27,42 +28,45 @@ const BLOCK_COMPONENTS = {
     custom: CustomBlock
 };
 
-const DynamicPage = () => {
-    const [blocks, setBlocks] = useState(null);
-    const [loading, setLoading] = useState(true);
+const SECTION_ID_MAP = {
+    hero: 'home',
+    services: 'services',
+    gallery: 'gallery',
+    testimonials: 'testimonials',
+    team: 'team',
+    contact: 'contact',
+};
+
+const DynamicPage = ({ initialBlocks = null }) => {
+    const [fetchedBlocks, setFetchedBlocks] = useState(null);
+    const [loading, setLoading] = useState(initialBlocks === null);
 
     useEffect(() => {
+        if (initialBlocks !== null) return;
+
+        let active = true;
         const loadPage = async () => {
             try {
                 const { data } = await db.from('pages').select('blocks').eq('id', 'home').single();
-                if (data && data.blocks) {
-                    setBlocks(data.blocks);
+                if (active && data && data.blocks) {
+                    setFetchedBlocks(data.blocks);
                 }
             } catch (err) {
                 console.error('Failed to load dynamic page:', err);
             } finally {
-                setLoading(false);
+                if (active) setLoading(false);
             }
         };
         loadPage();
-    }, []);
+        return () => { active = false; };
+    }, [initialBlocks]);
 
-    // If no blocks in Firestore, return null so Home.jsx (static fallback) renders
-    if (loading) return null;
-    if (!blocks) return null;
+    const blocks = initialBlocks !== null ? initialBlocks : fetchedBlocks;
 
-    // Map block types to section IDs for navbar anchor links
-    const SECTION_ID_MAP = {
-        hero: 'home',
-        services: 'services',
-        gallery: 'gallery',
-        testimonials: 'testimonials',
-        team: 'team',
-        contact: 'contact',
-    };
+    if ((initialBlocks === null && loading) || !blocks) return null;
 
     return (
-        <div>
+        <main>
             {blocks.map(block => {
                 const Component = BLOCK_COMPONENTS[block.type];
                 if (!Component) return null;
@@ -70,10 +74,11 @@ const DynamicPage = () => {
                 return (
                     <div key={block.id} id={sectionId || undefined}>
                         <Component data={block.data} editMode={false} />
+                        {block.type === 'hero' && <ImpactStrip />}
                     </div>
                 );
             })}
-        </div>
+        </main>
     );
 };
 

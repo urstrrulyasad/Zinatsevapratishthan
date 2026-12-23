@@ -53,7 +53,7 @@
 }
 
 .saveBtn:hover {
-    background: #059669;
+    background: var(--color-accent-hover);
 }
 
 .saveBtn:disabled {

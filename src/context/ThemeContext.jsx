@@ -4,20 +4,20 @@ import { db } from '../supabase';
 const ThemeContext = createContext();
 
 const DEFAULT_THEME = {
-    colorPrimary: '#0c4a6e',
-    colorSecondary: '#0f172a',
-    colorAccent: '#10b981',
-    colorAccentHover: '#059669',
+    colorPrimary: '#14532d',
+    colorSecondary: '#0f291e',
+    colorAccent: '#b45309',
+    colorAccentHover: '#92400e',
     colorBackground: '#ffffff',
-    colorSurface: '#f8fafc',
-    colorTextMain: '#334155',
-    colorTextMuted: '#64748b',
-    colorBorder: '#e2e8f0',
-    fontHeading: "'Outfit', sans-serif",
-    fontBody: "'Inter', sans-serif",
-    radiusSm: '0.5rem',
-    radiusMd: '1rem',
-    radiusLg: '1.5rem',
+    colorSurface: '#f6f7f4',
+    colorTextMain: '#1f2924',
+    colorTextMuted: '#526058',
+    colorBorder: '#e0e4de',
+    fontHeading: "'Lora', Georgia, serif",
+    fontBody: "'Plus Jakarta Sans', sans-serif",
+    radiusSm: '0.375rem',
+    radiusMd: '0.625rem',
+    radiusLg: '0.875rem',
 };
 
 const CSS_VAR_MAP = {

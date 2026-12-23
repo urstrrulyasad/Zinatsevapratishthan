@@ -179,7 +179,14 @@ const PageEditor = () => {
     const saveGlobalSettings = async (e) => {
         e.preventDefault();
         try {
-            await setDoc(doc(db, 'settings', 'global'), globalSettings, { merge: true });
+            const { data: latest } = await db.from('settings').select('data').eq('id', 'global').single();
+            const mergedData = { ...(latest?.data || {}), ...globalSettings };
+            const { error } = await db.from('settings').upsert({
+                id: 'global',
+                data: mergedData,
+                updated_at: new Date().toISOString()
+            });
+            if (error) throw error;
             setShowSettingsModal(false);
             alert('Site settings updated! These will appear instantly on the live site Navbar.');
         } catch (error) {
@@ -432,7 +439,7 @@ const PageEditor = () => {
                             <h3>Global Site Settings</h3>
                             <form onSubmit={saveGlobalSettings}>
                                 {/* --- Navbar Donate Button --- */}
-                                <h4 style={{ margin: '1rem 0 0.75rem', color: '#0c4a6e', fontSize: '0.95rem' }}>🔗 Navbar Donate Button</h4>
+                                <h4 style={{ margin: '1rem 0 0.75rem', color: 'var(--color-primary)', fontSize: '0.95rem' }}>🔗 Navbar Donate Button</h4>
                                 <div className={styles.formGroup}>
                                     <label>Button Text</label>
                                     <input type="text" value={globalSettings.donate?.text || ''} onChange={e => setGlobalSettings(prev => ({ ...prev, donate: { ...prev.donate, text: e.target.value } }))} />
@@ -443,7 +450,7 @@ const PageEditor = () => {
                                 </div>
 
                                 {/* --- Navbar Labels --- */}
-                                <h4 style={{ margin: '1.5rem 0 0.75rem', color: '#0c4a6e', fontSize: '0.95rem', borderTop: '1px solid #e2e8f0', paddingTop: '1rem' }}>🧭 Navbar Link Labels</h4>
+                                <h4 style={{ margin: '1.5rem 0 0.75rem', color: 'var(--color-primary)', fontSize: '0.95rem', borderTop: '1px solid var(--color-border)', paddingTop: '1rem' }}>🧭 Navbar Link Labels</h4>
                                 {['home', 'services', 'gallery', 'testimonials', 'team', 'contact'].map(key => (
                                     <div className={styles.formGroup} key={key} style={{ marginBottom: '0.75rem' }}>
                                         <label style={{ textTransform: 'capitalize' }}>{key}</label>
@@ -452,7 +459,7 @@ const PageEditor = () => {
                                 ))}
 
                                 {/* --- Footer Content --- */}
-                                <h4 style={{ margin: '1.5rem 0 0.75rem', color: '#0c4a6e', fontSize: '0.95rem', borderTop: '1px solid #e2e8f0', paddingTop: '1rem' }}>📝 Footer Content</h4>
+                                <h4 style={{ margin: '1.5rem 0 0.75rem', color: 'var(--color-primary)', fontSize: '0.95rem', borderTop: '1px solid var(--color-border)', paddingTop: '1rem' }}>📝 Footer Content</h4>
                                 <div className={styles.formGroup}>
                                     <label>Organization Name</label>
                                     <input type="text" value={globalSettings.footer?.orgName || ''} onChange={e => setGlobalSettings(prev => ({ ...prev, footer: { ...prev.footer, orgName: e.target.value } }))} placeholder="Zinat Pratisthan" />

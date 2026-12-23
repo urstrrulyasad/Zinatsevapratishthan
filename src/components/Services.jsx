@@ -1,77 +1,85 @@
 import { Link } from 'react-router-dom';
-import { Activity, Stethoscope, Users, HeartPulse, Cross, Navigation } from 'lucide-react';
+import { Activity, Stethoscope, Users, HeartPulse, Cross, Navigation, ArrowUpRight } from 'lucide-react';
+import ScrollReveal from './ui/ScrollReveal';
 import styles from './Services.module.css';
 
-// Fallback static data
 const fallbackServices = [
     {
-        id: "mri",
-        title: "MRI SERVICES",
-        description: "We provide state-of-the-art MRI facilities at 30% less cost for underprivileged and needy patients. High-quality diagnostics now accessible at just 2200/-.",
-        image: "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=800",
-        icon: "Activity"
+        id: 'mri',
+        title: 'MRI Services',
+        description: 'State-of-the-art MRI facilities at 30% reduced cost for underprivileged patients — high-resolution diagnostics accessible at ₹2,200.',
+        image: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=800',
+        icon: 'Activity',
     },
     {
-        id: "ctscan",
-        title: "CT SCAN SERVICES",
-        description: "Advanced CT Scan facilities offered at 30% reduced rates to support poor and needy patients. Precision imaging ensuring the best care at just 1200/-.",
-        image: "https://images.unsplash.com/photo-1530497610245-94d3c16cda28?auto=format&fit=crop&q=80&w=800",
-        icon: "Stethoscope"
+        id: 'ctscan',
+        title: 'CT Scan Services',
+        description: 'Advanced CT Scan imaging offered at 30% reduced rates to support families in need — precision care accessible at ₹1,200.',
+        image: 'https://images.unsplash.com/photo-1530497610245-94d3c16cda28?auto=format&fit=crop&q=80&w=800',
+        icon: 'Stethoscope',
     },
     {
-        id: "programs",
-        title: "HEALTH PROGRAMS",
-        description: "Conducting regular workshops, medical camps, and sessions to educate the community on health, hygiene, and preventive care with free initial screenings.",
-        image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=800",
-        icon: "Users"
-    }
+        id: 'programs',
+        title: 'Health Programs',
+        description: 'Regular workshops, medical camps, and preventive care sessions with free initial screenings across communities in Latur.',
+        image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=800',
+        icon: 'Users',
+    },
 ];
 
-// Helper to render lucide strings from db
 const iconMap = {
     Activity,
     Stethoscope,
     Users,
     HeartPulse,
     Cross,
-    Navigation
+    Navigation,
 };
 
 const Services = () => {
-    const services = fallbackServices;
-
     return (
         <section id="services" className={`section-padding ${styles.servicesSection}`}>
-            <div className={`container ${styles.containerOffset}`}>
-                <div className="text-center mb-12 animate-fade-in-up">
-                    <span className={styles.categoryLabel}>Arogyam</span>
-                    <h2 className={styles.mainTitle}>Our Healthcare Initiatives</h2>
-                    <div className={styles.decorativeLine}></div>
-                </div>
+            <div className="container">
+                <ScrollReveal className={styles.header}>
+                    <span className={styles.kicker}>Arogyam · Core Healthcare</span>
+                    <h2 className={styles.mainTitle}>Subsidized diagnostics and community care</h2>
+                    <p className={styles.sectionDesc}>
+                        Accessible medical imaging and preventive health programs delivered with dignity.
+                    </p>
+                </ScrollReveal>
 
                 <div className={styles.grid}>
-                    {services.map((service, index) => {
+                    {fallbackServices.map((service, index) => {
                         const IconComponent = iconMap[service.icon] || HeartPulse;
 
                         return (
-                            <div key={service.id || index} className={styles.card}>
-                                <div className={styles.imageWrapper}>
-                                    {service.icon !== "none" && (
-                                        <div className={styles.iconContainer}>
-                                            <IconComponent size={24} strokeWidth={2} />
-                                        </div>
-                                    )}
-                                    <img src={service.image} alt={service.title} loading="lazy" />
-                                    <div className={styles.overlay}></div>
-                                </div>
-                                <div className={styles.content}>
-                                    <h4 className={styles.cardTitle}>{service.title}</h4>
-                                    <p className={styles.cardDescription}>{service.description}</p>
-                                    <Link to={`/service/${service.id}`} className={styles.readMore}>
-                                        Learn More &rarr;
-                                    </Link>
-                                </div>
-                            </div>
+                            <ScrollReveal key={service.id} delay={index * 100} className={styles.cardReveal}>
+                                <Link to={`/service/${service.id}`} className={styles.card}>
+                                    <div className={styles.imageWrapper}>
+                                        <img
+                                            src={service.image}
+                                            alt={service.title}
+                                            loading="lazy"
+                                            referrerPolicy="no-referrer"
+                                        />
+                                        <div className={styles.imageScrim} />
+                                        <span className={styles.indexNum}>0{index + 1}</span>
+                                        {service.icon !== 'none' && (
+                                            <span className={styles.iconBadge} aria-hidden="true">
+                                                <IconComponent size={18} strokeWidth={2} />
+                                            </span>
+                                        )}
+                                    </div>
+                                    <div className={styles.content}>
+                                        <h3 className={styles.cardTitle}>{service.title}</h3>
+                                        <p className={styles.cardDescription}>{service.description}</p>
+                                        <span className={styles.readMore}>
+                                            <span>Explore details</span>
+                                            <ArrowUpRight size={16} className={styles.arrowIcon} />
+                                        </span>
+                                    </div>
+                                </Link>
+                            </ScrollReveal>
                         );
                     })}
                 </div>

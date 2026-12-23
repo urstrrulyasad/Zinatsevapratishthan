@@ -5,6 +5,9 @@ import { useLanguage } from '../../context/LanguageContext';
 import styles from './ThemeDesigner.module.css';
 
 const FONT_OPTIONS = [
+    { label: 'Lora (Serif)', value: "'Lora', Georgia, serif" },
+    { label: 'Merriweather (Serif)', value: "'Merriweather', Georgia, serif" },
+    { label: 'Plus Jakarta Sans', value: "'Plus Jakarta Sans', sans-serif" },
     { label: 'Outfit', value: "'Outfit', sans-serif" },
     { label: 'Inter', value: "'Inter', sans-serif" },
     { label: 'Roboto', value: "'Roboto', sans-serif" },

@@ -1,0 +1,122 @@
+.backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(15, 41, 30, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    animation: lbFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes lbFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes lbScaleIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.stage {
+    position: relative;
+    max-width: min(1080px, 90vw);
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    animation: lbScaleIn 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.image {
+    max-width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+    animation: lbScaleIn 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.captionBar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    color: rgba(241, 245, 249, 0.9);
+    font-size: 0.9rem;
+    padding: 0 0.25rem;
+}
+
+.caption {
+    font-weight: 500;
+}
+
+.counter {
+    font-variant-numeric: tabular-nums;
+    font-size: 0.85rem;
+    color: rgba(148, 163, 184, 0.95);
+    white-space: nowrap;
+}
+
+.closeBtn {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 180ms ease, transform 180ms ease;
+    cursor: pointer;
+    z-index: 2010;
+}
+
+.closeBtn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: rotate(90deg);
+}
+
+.navBtn {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 180ms ease, transform 180ms ease;
+    z-index: 2010;
+}
+
+.navBtn:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    transform: translateY(-50%) scale(1.06);
+}
+
+.prevBtn { left: 1.5rem; }
+.nextBtn { right: 1.5rem; }
+
+@media (max-width: 640px) {
+    .backdrop { padding: 1rem; }
+    .navBtn { width: 42px; height: 42px; }
+    .prevBtn { left: 0.75rem; }
+    .nextBtn { right: 0.75rem; }
+}

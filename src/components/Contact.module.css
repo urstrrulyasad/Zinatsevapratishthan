@@ -1,88 +1,96 @@
 .contactSection {
-    background-color: var(--color-surface);
-    position: relative;
+    background-color: var(--color-background);
 }
 
-.categoryLabel {
+.header {
+    max-width: 640px;
+    margin: 0 auto 3.5rem;
+    text-align: center;
+}
+
+.kicker {
+    display: inline-block;
     color: var(--color-accent);
-    text-transform: uppercase;
-    font-weight: 700;
-    letter-spacing: 2px;
-    font-size: 0.9rem;
-    display: block;
-    margin-bottom: 0.5rem;
+    font-weight: 600;
+    font-size: 0.88rem;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.6rem;
 }
 
 .mainTitle {
-    font-size: 2.5rem;
+    font-size: clamp(1.9rem, 3.2vw, 2.65rem);
     color: var(--color-primary);
-    margin-bottom: 0.75rem;
-}
-
-.decorativeLine {
-    width: 60px;
-    height: 3px;
-    background: linear-gradient(90deg, var(--color-accent), transparent);
-    margin: 0 auto;
-    border-radius: 3px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
 }
 
 .contactWrapper {
     display: grid;
-    grid-template-columns: 1fr 1.5fr;
-    gap: 3rem;
-    max-width: 1100px;
+    grid-template-columns: 1fr 1.35fr;
+    max-width: 1120px;
     margin: 0 auto;
-    background-color: var(--color-background);
     border-radius: var(--radius-lg);
     overflow: hidden;
-    box-shadow: var(--shadow-xl);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-lg);
+    background-color: var(--color-background);
 }
 
 .infoCard {
-    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
-    color: white;
+    background: linear-gradient(155deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    color: #ffffff;
     padding: 3rem 2.5rem;
     display: flex;
     flex-direction: column;
 }
 
 .infoHeader {
-    margin-bottom: 2.5rem;
+    margin-bottom: 2.25rem;
 }
 
 .orgName {
     font-family: var(--font-heading);
-    font-size: 1.6rem;
-    margin-bottom: 0.5rem;
-    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.75rem;
 }
 
 .orgAddress {
-    font-size: 1rem;
-    color: #cbd5e1;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    font-size: 0.95rem;
+    color: rgba(226, 232, 240, 0.85);
     line-height: 1.6;
+}
+
+.inlineIcon {
+    flex-shrink: 0;
+    margin-top: 0.25rem;
+    color: var(--color-accent-on-dark);
 }
 
 .contactDetails {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
-    margin-bottom: 3rem;
+    gap: 1.4rem;
+    margin-bottom: 2.5rem;
 }
 
 .infoRow {
     display: flex;
     align-items: flex-start;
-    gap: 1rem;
+    gap: 0.95rem;
 }
 
 .iconBox {
-    background-color: rgba(16, 185, 129, 0.2);
-    color: var(--color-accent);
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: var(--color-accent-on-dark);
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-sm);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -91,136 +99,163 @@
 
 .infoLabel {
     display: block;
-    font-size: 0.85rem;
-    color: #94a3b8;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 0.25rem;
+    font-size: 0.78rem;
+    color: rgba(148, 163, 184, 0.95);
+    margin-bottom: 0.2rem;
+    font-weight: 500;
 }
 
 .infoText {
-    font-size: 1.05rem;
+    font-size: 0.98rem;
     font-weight: 500;
-    color: white;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+    word-break: break-word;
+    transition: color var(--transition-fast);
 }
 
-.infoText[href]:hover {
-    color: var(--color-accent);
-    text-decoration: underline;
+a.infoText:hover {
+    color: var(--color-accent-on-dark);
 }
 
 .presidentNote {
     margin-top: auto;
-    background: rgba(255, 255, 255, 0.05);
-    padding: 1.5rem;
-    border-radius: var(--radius-md);
-    border-left: 4px solid var(--color-accent);
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .presidentNote h4 {
-    color: white;
-    font-size: 1.1rem;
-    margin-bottom: 0.5rem;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.45rem;
 }
 
 .presidentNote p {
-    font-size: 0.95rem;
-    color: #cbd5e1;
-    line-height: 1.6;
-    font-style: italic;
+    font-size: 0.9rem;
+    color: rgba(226, 232, 240, 0.8);
+    line-height: 1.65;
 }
 
 .signature {
-    margin-top: 0.75rem;
+    margin-top: 0.6rem;
+    color: var(--color-accent-on-dark) !important;
     font-weight: 600;
-    color: var(--color-accent) !important;
-    text-align: right;
-    font-style: normal !important;
 }
 
-/* Form Styles */
 .formCard {
-    padding: 3rem 4rem 3rem 1rem;
+    padding: 3rem 3.25rem;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    background-color: var(--color-background);
 }
 
 .formTitle {
     font-family: var(--font-heading);
-    font-size: 1.8rem;
+    font-size: 1.6rem;
     color: var(--color-primary);
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.35rem;
 }
 
 .formSubtitle {
     color: var(--color-text-muted);
-    margin-bottom: 2.5rem;
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
 }
 
 .form {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 1.25rem;
 }
 
-/* Floating Label Inputs */
-.inputGroup,
-.textGroup {
-    position: relative;
+.rowTwo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
 }
 
-.inputGroup input,
-.textGroup textarea {
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.field label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text-main);
+}
+
+.field input,
+.field textarea {
     width: 100%;
-    background: transparent;
-    border: none;
-    border-bottom: 2px solid var(--color-border);
-    padding: 1rem 0 0.5rem 0;
-    font-size: 1.05rem;
+    padding: 0.78rem 0.95rem;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    font-size: 0.95rem;
     color: var(--color-text-main);
     font-family: var(--font-sans);
-    transition: border-color var(--transition-fast);
+    background-color: var(--color-surface);
+    transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
     outline: none;
 }
 
-.textGroup textarea {
+.field input:focus,
+.field textarea:focus {
+    background-color: var(--color-background);
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-accent-ring);
+}
+
+.field textarea {
     resize: vertical;
-    min-height: 100px;
-}
-
-.inputGroup label,
-.textGroup label {
-    position: absolute;
-    top: 1rem;
-    left: 0;
-    font-size: 1rem;
-    color: var(--color-text-muted);
-    transition: all 0.2s ease;
-    pointer-events: none;
-}
-
-/* Focus and Floating State */
-.inputGroup input:focus,
-.textGroup textarea:focus {
-    border-bottom-color: var(--color-accent);
-}
-
-.inputGroup input:focus~label,
-.inputGroup input:not(:placeholder-shown)~label,
-.textGroup textarea:focus~label,
-.textGroup textarea:not(:placeholder-shown)~label {
-    top: -0.5rem;
-    font-size: 0.8rem;
-    color: var(--color-accent);
-    font-weight: 600;
+    min-height: 110px;
 }
 
 .submitBtn {
-    margin-top: 1.5rem;
     align-self: flex-start;
-    padding: 1rem 3rem;
-    font-size: 1.1rem;
+    margin-top: 0.5rem;
+    padding: 0.85rem 2rem;
+}
+
+.successState {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    animation: fadeInUp 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.successIcon {
+    color: var(--color-accent);
+    margin: 0 auto 1rem;
+}
+
+.successState h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.65rem;
+}
+
+.successState p {
+    color: var(--color-text-muted);
+    max-width: 400px;
+    margin: 0 auto 1.75rem;
+    line-height: 1.65;
+}
+
+.resetBtn {
+    padding: 0.7rem 1.5rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    color: var(--color-primary);
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.resetBtn:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
 }
 
 @media (max-width: 900px) {
@@ -229,16 +264,10 @@
     }
 
     .formCard {
-        padding: 2rem 2.5rem 3rem 2.5rem;
-    }
-}
-
-@media (max-width: 600px) {
-    .infoCard {
-        padding: 2.5rem 1.5rem;
+        padding: 2.25rem 1.75rem;
     }
 
-    .formCard {
-        padding: 1.5rem 1.5rem 2.5rem 1.5rem;
+    .rowTwo {
+        grid-template-columns: 1fr;
     }
 }

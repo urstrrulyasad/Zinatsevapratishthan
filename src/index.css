@@ -1,44 +1,44 @@
-/* Premium Global NGO Design System */
+/* Humanitarian NGO Editorial Design System */
 
 :root {
-  /* Vibrant & Trustworthy Color Palette */
-  --color-primary: #0c4a6e;
-  /* Deep Ocean Blue - Trust, Authority */
-  --color-secondary: #0f172a;
-  /* Deeper Dark Blue */
-  --color-accent: #10b981;
-  /* Emerald Green - Health, Action, Donation */
-  --color-accent-hover: #059669;
-  /* Darker Emerald for hover states */
+  /* Color Palette (dynamically overridable via ThemeContext / Supabase) */
+  --color-primary: #14532d;
+  --color-secondary: #0f291e;
+  --color-accent: #b45309;
+  --color-accent-hover: #92400e;
+  --color-accent-on-dark: #fcd34d;
+  --color-accent-soft: rgba(180, 83, 9, 0.08);
+  --color-accent-border: rgba(180, 83, 9, 0.28);
+  --color-accent-ring: rgba(180, 83, 9, 0.16);
+  --color-primary-soft: rgba(20, 83, 45, 0.08);
+  --color-primary-soft-hover: rgba(20, 83, 45, 0.14);
   --color-background: #ffffff;
-  /* Clean pure white */
-  --color-surface: #f8fafc;
-  /* Very subtle cool gray for cards */
-  --color-text-main: #334155;
-  --color-text-muted: #64748b;
-  --color-border: #e2e8f0;
+  --color-surface: #f6f7f4;
+  --color-text-main: #1f2924;
+  --color-text-muted: #526058;
+  --color-border: #e0e4de;
 
-  /* Modern Typography */
-  --font-heading: 'Outfit', sans-serif;
-  --font-sans: 'Inter', sans-serif;
+  /* Typography */
+  --font-heading: 'Lora', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
 
-  /* Deep, Soft Box Shadows */
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.06), 0 4px 6px -4px rgb(0 0 0 / 0.03);
-  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.03);
-  --shadow-glow: 0 0 15px -3px rgba(16, 185, 129, 0.4);
-  /* Green glow for CTAs */
+  /* Refined Shadows (single-elevation depth) */
+  --shadow-sm: 0 1px 2px 0 rgb(15 41 30 / 0.05);
+  --shadow-md: 0 6px 18px -6px rgb(15 41 30 / 0.08);
+  --shadow-lg: 0 18px 40px -16px rgb(15 41 30 / 0.14);
+  --shadow-xl: 0 28px 60px -22px rgb(15 41 30 / 0.18);
+  --shadow-glow: 0 10px 26px -8px rgba(180, 83, 9, 0.42);
 
-  /* Liquid Transitions */
-  --transition-fast: 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-normal: 400ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-slow: 700ms cubic-bezier(0.4, 0, 0.2, 1);
+  /* Motion Curves */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-normal: 360ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 720ms cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Soft Borders */
-  --radius-sm: 0.5rem;
-  --radius-md: 1rem;
-  --radius-lg: 1.5rem;
+  /* Grounded Institutional Border Radii */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
   --radius-full: 9999px;
 }
 
@@ -55,7 +55,7 @@ html {
   font-family: var(--font-sans);
   background-color: var(--color-background);
   color: var(--color-text-main);
-  line-height: 1.6;
+  line-height: 1.65;
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -64,9 +64,23 @@ html {
 body {
   min-height: 100vh;
   overflow-x: hidden;
+  background-color: var(--color-background);
+  color: var(--color-text-main);
 }
 
-/* Typography Utility Classes */
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Selection styling */
+::selection {
+  background: rgba(180, 83, 9, 0.16);
+  color: var(--color-primary);
+}
+
+/* Typography Hierarchy */
 h1,
 h2,
 h3,
@@ -76,8 +90,9 @@ h6 {
   font-family: var(--font-heading);
   color: var(--color-primary);
   font-weight: 700;
-  /* Bold headings for impact */
   line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 
 a {
@@ -98,90 +113,244 @@ img {
   display: block;
 }
 
-/* Generic Layout Utilities */
+/* Layout Utilities */
 .container {
-  max-width: 1280px;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 0 1.5rem;
 }
 
 .section-padding {
-  padding: 6rem 0;
-  /* Increased breathing room */
+  padding: 6.5rem 0;
 }
 
-/* Premium Animations */
+/* Keyframe Animations */
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translate3d(0, 26px, 0);
   }
-
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes kenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(-1%, -1%, 0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
   }
 }
 
 .animate-fade-in-up {
-  animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes float {
-  0% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-8px);
-  }
-
-  100% {
-    transform: translateY(0);
-  }
+  animation: fadeInUp 0.85s var(--ease-out-expo) forwards;
 }
 
 .animate-float {
-  animation: float 4s ease-in-out infinite;
+  animation: floatSlow 4.5s ease-in-out infinite;
 }
 
-.text-center {
-  text-align: center;
-}
+.text-center { text-align: center; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-8 { margin-bottom: 2rem; }
+.mb-12 { margin-bottom: 3rem; }
+.mt-4 { margin-top: 1rem; }
+.mt-12 { margin-top: 3rem; }
 
-.mb-2 {
-  margin-bottom: 0.5rem;
-}
-
-.mb-4 {
-  margin-bottom: 1rem;
-}
-
-.mb-8 {
-  margin-bottom: 2rem;
-}
-
-.mb-12 {
-  margin-bottom: 3rem;
-}
-
-/* Global Button Style */
+/* Primary Button with Tactile Feedback */
 .btn-primary {
   background-color: var(--color-accent);
-  color: white;
-  padding: 0.8rem 2rem;
-  border-radius: var(--radius-full);
+  color: #ffffff;
+  padding: 0.78rem 1.8rem;
+  border-radius: var(--radius-sm);
   font-weight: 600;
-  letter-spacing: 0.5px;
-  box-shadow: var(--shadow-md);
-  transition: all var(--transition-fast);
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
 }
 
 .btn-primary:hover {
   background-color: var(--color-accent-hover);
   transform: translateY(-2px);
   box-shadow: var(--shadow-glow);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Loading skeleton for Supabase initial load */
+.page-skeleton {
+  min-height: 75vh;
+  background: var(--color-background);
+  display: flex;
+  flex-direction: column;
+}
+
+.skeleton-hero {
+  height: 72vh;
+  min-height: 460px;
+  background: linear-gradient(
+    90deg,
+    #0f291e 0%,
+    #1b3d2d 50%,
+    #0f291e 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s ease-in-out infinite;
+}
+
+.skeleton-band {
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.skeleton-card {
+  height: 280px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, #f2f4ef 0%, #e5e8e1 50%, #f2f4ef 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+@media (max-width: 900px) {
+  .skeleton-band {
+    grid-template-columns: 1fr;
+  }
+  .section-padding {
+    padding: 4.5rem 0;
+  }
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Primary button subtle sheen sweep on hover */
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 25%, rgba(255, 255, 255, 0.24) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform 620ms var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.btn-primary:hover::after {
+  transform: translateX(120%);
+}
+
+/* =========================================================
+   Headless Google Translate UI Suppression
+   Keeps .goog-te-combo mounted off-screen for programmatic
+   translation while hiding every visible Google dropdown,
+   banner, tooltip, iframe, and branding element.
+   ========================================================= */
+#google_translate_element,
+.goog-te-gadget,
+.goog-te-gadget-simple,
+.goog-te-gadget span,
+.goog-te-combo {
+  position: fixed !important;
+  left: -99999px !important;
+  top: -99999px !important;
+  width: 0 !important;
+  height: 0 !important;
+  max-width: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(100%) !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+body > .skiptranslate,
+.goog-te-banner-frame,
+.goog-te-banner-frame.skiptranslate,
+iframe.goog-te-banner-frame,
+iframe.skiptranslate,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+.VIpgJd-ZVi9od-l4eHX-hSRGPd,
+.VIpgJd-ZVi9od-ORHb,
+.VIpgJd-ZVi9od-xl07Ob-lTBxed,
+#goog-gt-tt,
+[id^="goog-gt-"],
+.goog-te-balloon-frame,
+.goog-tooltip,
+.goog-tooltip:hover,
+.goog-te-spinner-pos {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  height: 0 !important;
+  width: 0 !important;
+  pointer-events: none !important;
+}
+
+html,
+body {
+  top: 0 !important;
+  margin-top: 0 !important;
+  position: static !important;
+}
+
+.goog-text-highlight {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+font[style] {
+  background-color: transparent !important;
+  box-shadow: none !important;
 }

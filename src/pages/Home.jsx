@@ -8,35 +8,55 @@ import Gallery from '../components/Gallery';
 import Testimonials from '../components/Testimonials';
 import Team from '../components/Team';
 import Contact from '../components/Contact';
+import ImpactStrip from '../components/ui/ImpactStrip';
 
 // Block-based dynamic renderer
 import DynamicPage from './DynamicPage';
 
 const Home = () => {
-    const [hasBlocks, setHasBlocks] = useState(null); // null = loading
+    const [blocks, setBlocks] = useState(null); // null = loading, [] = fallback
 
     useEffect(() => {
-        const check = async () => {
+        let active = true;
+        const load = async () => {
             try {
                 const { data } = await db.from('pages').select('blocks').eq('id', 'home').single();
-                setHasBlocks(data && data.blocks && data.blocks.length > 0);
+                if (!active) return;
+                if (data && Array.isArray(data.blocks) && data.blocks.length > 0) {
+                    setBlocks(data.blocks);
+                } else {
+                    setBlocks([]);
+                }
             } catch {
-                setHasBlocks(false);
+                if (active) setBlocks([]);
             }
         };
-        check();
+        load();
+        return () => { active = false; };
     }, []);
 
-    // Still loading — show nothing briefly
-    if (hasBlocks === null) return null;
+    // Smooth loading skeleton while Supabase responds
+    if (blocks === null) {
+        return (
+            <div className="page-skeleton" aria-busy="true" aria-label="Loading page">
+                <div className="skeleton-hero" />
+                <div className="skeleton-band">
+                    <div className="skeleton-card" />
+                    <div className="skeleton-card" />
+                    <div className="skeleton-card" />
+                </div>
+            </div>
+        );
+    }
 
-    // If blocks exist in Firestore, render the dynamic page
-    if (hasBlocks) return <DynamicPage />;
+    // Pass loaded blocks directly so DynamicPage doesn't fetch Supabase twice
+    if (blocks.length > 0) return <DynamicPage initialBlocks={blocks} />;
 
-    // Otherwise, fall back to the static layout
+    // Fallback static layout
     return (
         <main>
             <Hero />
+            <ImpactStrip />
             <Services />
             <Gallery />
             <Testimonials />
@@ -47,4 +67,3 @@ const Home = () => {
 };
 
 export default Home;
-

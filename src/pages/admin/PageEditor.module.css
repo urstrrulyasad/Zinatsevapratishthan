@@ -8,7 +8,7 @@
 /* --- Left Sidebar / Block Palette --- */
 .palette {
     width: 220px;
-    background: #0f172a;
+    background: var(--color-secondary);
     color: white;
     padding: 1.5rem 0;
     overflow-y: auto;
@@ -134,7 +134,7 @@
 }
 
 .publishBtn:hover:not(:disabled) {
-    background: #059669;
+    background: var(--color-accent-hover);
 }
 
 .publishBtn:disabled {
@@ -169,7 +169,7 @@
 }
 
 .blockWrapper:hover {
-    border-color: rgba(16, 185, 129, 0.4);
+    border-color: var(--color-accent-border);
 }
 
 .blockToolbar {
@@ -347,5 +347,5 @@
 }
 
 .saveBtn:hover {
-    background: #059669;
+    background: var(--color-accent-hover);
 }

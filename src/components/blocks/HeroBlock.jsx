@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Settings, Image as ImageIcon } from 'lucide-react';
+import { Settings, Image as ImageIcon, ArrowRight } from 'lucide-react';
 import ImageUploadOverlay from '../admin/ImageUploadOverlay';
 import styles from './Blocks.module.css';
 
@@ -30,19 +30,26 @@ const HeroBlock = ({ data, editMode, onUpdate }) => {
         if (currentSlide >= slides.length - 1) setCurrentSlide(Math.max(0, slides.length - 2));
     };
 
-    // Auto-advance carousel for preview
+    const scrollToSection = (sectionId) => {
+        if (editMode) return;
+        const el = document.getElementById(sectionId);
+        if (el) {
+            const top = el.getBoundingClientRect().top + window.scrollY - 76;
+            window.scrollTo({ top, behavior: 'smooth' });
+        }
+    };
+
     useEffect(() => {
         if (useCarousel && slides.length > 1 && !editMode) {
             const timer = setInterval(() => {
                 setCurrentSlide((prev) => (prev + 1) % slides.length);
-            }, 5000);
+            }, 5500);
             return () => clearInterval(timer);
         }
     }, [useCarousel, slides.length, editMode]);
 
     return (
         <section className={styles.heroBlock}>
-            {/* Background Layer */}
             <div className={styles.heroBg}>
                 {useCarousel && slides.length > 0 ? (
                     <div style={{ width: '100%', height: '100%', position: 'relative' }}>
@@ -50,36 +57,37 @@ const HeroBlock = ({ data, editMode, onUpdate }) => {
                             <img
                                 key={i}
                                 src={slide}
-                                alt={`Hero Slide ${i}`}
+                                alt={`Hero slide ${i + 1}`}
+                                referrerPolicy="no-referrer"
+                                className={styles.heroSlideImg}
                                 style={{
-                                    position: 'absolute',
-                                    inset: 0,
-                                    width: '100%',
-                                    height: '100%',
-                                    objectFit: 'cover',
                                     opacity: i === currentSlide ? 1 : 0,
-                                    transition: 'opacity 1s ease-in-out',
-                                    zIndex: 0
+                                    transform: i === currentSlide ? 'scale(1.05)' : 'scale(1)',
+                                    zIndex: 0,
                                 }}
                             />
                         ))}
                     </div>
                 ) : (
-                    <img src={data.bgImage || 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=1600'} alt="Hero Background" />
+                    <img
+                        src={data.bgImage || '/hero.png'}
+                        alt={data.title || 'Zinat Janseva Pratisthan'}
+                        referrerPolicy="no-referrer"
+                        className={styles.heroBgImage}
+                    />
                 )}
-                <div className={styles.heroOverlay}></div>
+                <div className={styles.heroOverlay} />
             </div>
 
-            {/* Edit Mode Top Toolbar */}
             {editMode && (
                 <div className={styles.heroEditToolbar}>
-                    <button onClick={() => handleEdit('useCarousel', !useCarousel)} className={styles.toolbarBtn}>
+                    <button type="button" onClick={() => handleEdit('useCarousel', !useCarousel)} className={styles.toolbarBtn}>
                         <Settings size={14} />
                         {useCarousel ? 'Disable Carousel' : 'Enable Carousel Background'}
                     </button>
 
                     {!useCarousel && (
-                        <button onClick={() => setUploadingBg(true)} className={styles.toolbarBtn}>
+                        <button type="button" onClick={() => setUploadingBg(true)} className={styles.toolbarBtn}>
                             <ImageIcon size={14} /> Change Background Image
                         </button>
                     )}
@@ -88,53 +96,77 @@ const HeroBlock = ({ data, editMode, onUpdate }) => {
                         <div className={styles.carouselSlideManager}>
                             {slides.map((url, i) => (
                                 <div key={i} className={styles.miniSlideThumb}>
-                                    <img src={url} alt="thumb" />
-                                    <button onClick={() => removeSlide(i)}>✕</button>
+                                    <img src={url} alt="thumb" referrerPolicy="no-referrer" />
+                                    <button type="button" onClick={() => removeSlide(i)}>×</button>
                                 </div>
                             ))}
-                            <button onClick={() => setUploadingSlide(true)} className={styles.addSlideThumb}>+</button>
+                            <button type="button" onClick={() => setUploadingSlide(true)} className={styles.addSlideThumb}>+</button>
                         </div>
                     )}
                 </div>
             )}
 
-            {/* Content Layer */}
-            <div className={styles.heroContent}>
-                <span
-                    className={styles.heroBadge}
-                    contentEditable={editMode}
-                    suppressContentEditableWarning
-                    onBlur={(e) => handleEdit('badge', e.target.innerText)}
-                >{data.badge || 'Sewa Hi Dharm Hai'}</span>
-                <h1
-                    className={styles.heroTitle}
-                    contentEditable={editMode}
-                    suppressContentEditableWarning
-                    onBlur={(e) => handleEdit('title', e.target.innerText)}
-                >{data.title || 'Empowering Communities, Saving Lives'}</h1>
-                <p
-                    className={styles.heroSubtitle}
-                    contentEditable={editMode}
-                    suppressContentEditableWarning
-                    onBlur={(e) => handleEdit('subtitle', e.target.innerText)}
-                >{data.subtitle || 'Zinat Janseva Pratisthan, Latur.'}</p>
-                <div className={styles.heroButtons}>
-                    <button className={styles.heroPrimaryBtn}>{data.ctaText || 'Our Services'}</button>
-                    <button className={styles.heroOutlineBtn}>{data.ctaText2 || 'Contact Us'}</button>
-                </div>
-                {data.showTaxBadge !== false && (
-                    <div className={styles.taxBanner}>
-                        <span className={styles.taxBadgeLabel}>80G Certified</span>
-                        <p
-                            contentEditable={editMode}
-                            suppressContentEditableWarning
-                            onBlur={(e) => handleEdit('taxText', e.target.innerText)}
-                        >{data.taxText || 'All donations are eligible for tax exemption under section 80G.'}</p>
+            <div className={styles.heroInner}>
+                <div className={styles.heroContent}>
+                    <span
+                        className={styles.heroBadge}
+                        contentEditable={editMode}
+                        suppressContentEditableWarning
+                        onBlur={(e) => handleEdit('badge', e.target.innerText)}
+                    >
+                        {data.badge || 'Sewa Hi Dharm Hai'}
+                    </span>
+                    <h1
+                        className={styles.heroTitle}
+                        contentEditable={editMode}
+                        suppressContentEditableWarning
+                        onBlur={(e) => handleEdit('title', e.target.innerText)}
+                    >
+                        {data.title || 'Empowering Communities, Saving Lives'}
+                    </h1>
+                    <p
+                        className={styles.heroSubtitle}
+                        contentEditable={editMode}
+                        suppressContentEditableWarning
+                        onBlur={(e) => handleEdit('subtitle', e.target.innerText)}
+                    >
+                        {data.subtitle || 'Zinat Janseva Pratisthan, Latur.'}
+                    </p>
+                    <div className={styles.heroButtons}>
+                        <button
+                            type="button"
+                            className={styles.heroPrimaryBtn}
+                            onClick={() => scrollToSection('services')}
+                        >
+                            <span>{data.ctaText || 'Our Services'}</span>
+                            <ArrowRight size={17} />
+                        </button>
+                        <button
+                            type="button"
+                            className={styles.heroOutlineBtn}
+                            onClick={() => scrollToSection('contact')}
+                        >
+                            {data.ctaText2 || 'Contact Us'}
+                        </button>
                     </div>
-                )}
+                    {data.showTaxBadge !== false && (
+                        <div className={styles.taxBanner}>
+                            <span className={styles.taxBadgeLabel}>80G Certified Trust</span>
+                            <span aria-hidden="true">·</span>
+                            <p
+                                contentEditable={editMode}
+                                suppressContentEditableWarning
+                                onBlur={(e) => handleEdit('taxText', e.target.innerText)}
+                            >
+                                {data.taxText || 'All donations are eligible for tax exemption under section 80G.'}
+                            </p>
+                        </div>
+                    )}
+                </div>
             </div>
 
-            {/* Modals */}
+            <div className={styles.heroBottomFade} />
+
             {uploadingBg && (
                 <ImageUploadOverlay
                     currentUrl={data.bgImage}
